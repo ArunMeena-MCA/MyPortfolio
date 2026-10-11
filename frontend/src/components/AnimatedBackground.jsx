@@ -3,54 +3,54 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const skillSystems = [
   {
-    id: "languages",
-    title: "Languages",
-    color: "from-cyan-glow/90 to-violet-glow/70",
-    skills: ["C++", "C", "Python", "JavaScript", "JAVA"],
-    baseX: 28,
-    baseY: 42,
-    radius: 100,
-    orbitDuration: 18,
-  },
-  {
     id: "frontend",
     title: "Frontend",
     color: "from-cyan-glow/90 to-violet-glow/70",
-    skills: ["React.js", "Tailwind CSS", "CSS", "HTML"],
+    skills: ["React", "Tailwind", "HTML", "CSS", "Redux"],
     baseX: 18,
     baseY: 22,
-    radius: 100,
-    orbitDuration: 18,
+    radius: 90,
+    orbitDuration: 21,
   },
   {
     id: "backend",
     title: "Backend",
     color: "from-mint/90 to-cyan-glow/70",
-    skills: ["Django", "Node.js", "Express.js", "JWT", "API"],
+    skills: ["Django", "Node", "Express", "REST", "WebSockets"],
     baseX: 80,
     baseY: 24,
-    radius: 100,
-    orbitDuration: 22,
+    radius: 90,
+    orbitDuration: 25,
   },
   {
     id: "ai",
-    title: "AI",
+    title: "AI / ML",
     color: "from-violet-glow/90 to-cyan-glow/70",
-    skills: ["ML", "DL", "LLMs", "Agents", "LangChain"],
+    skills: ["LLMs", "RAG", "Agents", "LangChain", "YOLO"],
     baseX: 24,
     baseY: 78,
-    radius: 100,
-    orbitDuration: 20,
+    radius: 88,
+    orbitDuration: 22,
   },
   {
-    id: "database",
-    title: "Database",
+    id: "devops",
+    title: "Data / DevOps",
     color: "from-mint/90 to-violet-glow/70",
-    skills: ["SQL", "NoSQL", "MySQL", "MongoDB", "PostgreSQL", "Redis"],
+    skills: ["Python", "Celery", "Redis", "SQL", "Git"],
     baseX: 74,
     baseY: 78,
-    radius: 100,
-    orbitDuration: 24,
+    radius: 88,
+    orbitDuration: 27,
+  },
+  {
+    id: "soft",
+    title: "Soft Skills",
+    color: "from-cyan-glow/90 to-mint/70",
+    skills: ["Teamwork", "Adapt", "Solve", "Comm", "Lead"],
+    baseX: 50,
+    baseY: 50,
+    radius: 66,
+    orbitDuration: 30,
   },
 ];
 
@@ -221,7 +221,7 @@ export default function AnimatedBackground() {
                     return (
                       <div
                         key={skill}
-                        className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-surface/80 text-[7px] font-semibold uppercase tracking-[0.2em] text-muted shadow-[0_0_10px_rgba(124,92,255,0.15)]"
+                        className="absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/10 bg-surface/80 text-[7.5px] font-semibold uppercase tracking-[0.15em] text-muted shadow-[0_0_10px_rgba(124,92,255,0.15)]"
                         style={{
                           left: `calc(50% + ${x}px)`,
                           top: `calc(50% + ${y}px)`,
@@ -234,7 +234,7 @@ export default function AnimatedBackground() {
                 </motion.div>
 
                 <div className={`absolute left-1/2 top-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br ${system.color} shadow-[0_0_16px_rgba(0,229,255,0.25)]`} />
-                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[9px] font-semibold uppercase tracking-[0.3em] text-ink/80">
+                <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-[8px] font-semibold uppercase tracking-[0.22em] text-ink/80">
                   {system.title}
                 </div>
               </div>
