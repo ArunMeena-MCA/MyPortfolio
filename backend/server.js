@@ -14,19 +14,35 @@ const gfgRoute = require("./routes/gfg");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+const allowedOrigins = [
+  "http://localhost:5174",
+  "http://127.0.0.1:5174",
+  "https://my-portfolio-a-one.vercel.app",
+  process.env.CLIENT_ORIGIN,
+].filter(Boolean);
 
-// app.use(
-//   cors({
-//     origin: CLIENT_ORIGIN,
-//     credentials: true,
-//   })
-// );
-
+const isLocalhostOrigin = (origin) => {
+  if (!origin) return true;
+  try {
+    const url = new URL(origin);
+    return (
+      (url.hostname === "localhost" || url.hostname === "127.0.0.1") &&
+      (url.protocol === "http:" || url.protocol === "https:")
+    );
+  } catch {
+    return false;
+  }
+};
 
 app.use(
   cors({
-    origin: "https://my-portfolio-a-one.vercel.app/",
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin) || isLocalhostOrigin(origin)) {
+        callback(null, true);
+        return;
+      }
+      callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],

@@ -105,7 +105,8 @@ export const projects = [
   {
     id: "proj1",
     title: "HR Assistant Agent",
-    thumbnail: "/projects/CTP_1.png",
+    builtAt: "Profinch Solutions",
+    thumbnail: "/projects/HRAssistant.png",
     shortDescription:
       "AI-powered HR support system using RAG and agentic tool calling over internal employee systems.",
     fullDescription:
@@ -113,23 +114,39 @@ export const projects = [
     tech: ["Python", "LangChain", "ChromaDB", "RAG", "AI Agents", "Cohere"],
     github: "",
     liveLink: "",
-    images: ["/projects/CTP_1.png"],
+    images: ["/projects/HRAssistant.png"],
   },
   {
     id: "proj2",
+    title: "MT <-> MX Converter",
+    builtAt: "Profinch Solutions",
+    thumbnail: "/projects/MTMX.png",
+    shortDescription:
+      "AI-enabled MT/MX translation layer that converts Swift MT messages to ISO 20022 MX format with validation and status tracking.",
+    fullDescription:
+      "MT <-> MX Converter is a banking integration layer that reads MT message text files from Oracle FlexCube, applies YAML-defined MT-to-MX and MX-to-MT mapping rules, and passes the input to an LLM API for translation. The application uses YAML-driven business mapping definitions based on SWIFT standards and converts legacy MT messages into MX XML, then validates the result using YAML-defined validation rules over the generated XML before storing the final output into the FlexCube destination folder and updating the transaction status on the frontend dashboard. This project bridges legacy financial messaging with modern ISO 20022 ecosystems using LLMs, structured mapping definitions, and validation workflows.",
+    tech: ["Python", "LLM APIs", "YAML", "Oracle FlexCube", "XML", "Validation Rules", "SWIFT Standards"],
+    github: "",
+    liveLink: "",
+    images: ["/projects/MTMX.png"],
+  },
+  {
+    id: "proj3",
     title: "Cell Defect Detection — CT Scan Defect Analysis System",
-    thumbnail: "/projects/CTP_1.png",
+    builtAt: "OLA Electric",
+    thumbnail: "/projects/CDD.png",
     shortDescription: "YOLO-based defect detection pipeline for lithium-ion cell CT scans.",
     fullDescription:
       "Built an automated CT scan video analysis pipeline that extracts frames and uses custom YOLO models trained on 2,000+ defect images with synthetic data augmentation, achieving 87–92% mAP. The system filters defects by inspection-zone intersection to reduce false positives and uses a WebSocket-based streaming layer to surface unique detections in real time, backed by a React interface and Django API for visualization and per-frame analysis.",
     tech: ["Python", "Django", "React.js", "YOLO", "WebSockets", "Computer Vision"],
     github: "",
     liveLink: "",
-    images: ["/projects/CTP_1.png"],
+    images: ["/projects/CDD.png"],
   },
   {
-    id: "proj3",
+    id: "proj4",
     title: "Cell Test Pipeline — Lab Data Processing & Monitoring System",
+    builtAt: "OLA Electric",
     thumbnail: "/projects/CTP_1.png",
     shortDescription: "Scalable lab data pipeline for automated ingestion, processing, and job monitoring.",
     fullDescription:
@@ -138,6 +155,72 @@ export const projects = [
     github: "",
     liveLink: "",
     images: ["/projects/CTP_1.png", "/projects/CTP_2.png", "/projects/CTP_3.png", "/projects/CTP_4.png", "/projects/CTP_5.png"],
+  },
+  {
+    id: "proj5",
+    title: "Patent Scope Analyzer",
+    builtAt: "OLA Electric",
+    thumbnail: "/projects/patent-analyzer.png",
+    shortDescription:
+      "Multi-agent system that analyzes R&D reports and assesses patentability against existing filings.",
+    fullDescription:
+      "A multi-agent system, currently in progress, that analyzes R&D reports to assess patentability scope — identifying novel, already-filed, and improvement-ready candidates. A summarization agent condenses lengthy R&D reports before downstream analysis, backed by a structured prior-art dataset scraped and cleaned from four major patent databases including USPTO and Lens. A planned vector-embedding similarity search will retrieve relevant prior art as context, feeding a final LLM agent that synthesizes the report summary, extracted patentable elements, and similar patents into a patentability readiness score.",
+    tech: ["Python", "LangChain", "LLM Agents", "Vector Embeddings", "NLP"],
+    github: "",
+    liveLink: "",
+    images: ["/projects/patent-analyzer.png"],
+  },
+  {
+    id: "proj6",
+    title: "Coating Parameter Optimization using Machine Learning",
+    builtAt: "OLA Electric",
+    thumbnail: "/projects/coating-optimization.png",
+    shortDescription: "ML system that predicts optimal electrode-coating parameters to cut material wastage.",
+    fullDescription:
+      "A machine-learning optimization system that predicts optimal pump speed and gap height for electrode coating from slurry properties and target mass loading. Random Forest and XGBoost regression models were trained and compared, with XGBoost selected for its superior predictive accuracy and generalization. Pairing the trained model with Differential Evolution optimization minimized operator trial iterations, achieving nearly a 3x reduction in electrode wastage and meaningfully improving coating process efficiency.",
+    tech: ["Python", "Scikit-learn", "XGBoost", "Random Forest"],
+    github: "",
+    liveLink: "",
+    images: ["/projects/coating-optimization.png"],
+  },
+  {
+    id: "proj7",
+    title: "EduVerse — Full-Stack Digital Learning Platform",
+    builtAt: "Personal Project",
+    thumbnail: "/projects/EduVerse_1.png",
+    shortDescription: "MERN-stack platform for structured video lectures with secure uploads and student discussions.",
+    fullDescription:
+      "A digital learning platform built around structured video lectures — supporting secure uploads, student discussions and subscriptions, and an ad-free, distraction-free viewing experience. The backend is a modular Express.js + MongoDB service with REST APIs, Mongoose models, Multer for video metadata handling, and JWT + Bcrypt authentication. The frontend is a responsive React/Redux app styled with Tailwind CSS for seamless state management across devices.",
+    tech: ["React.js", "Redux", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "JWT"],
+    github: "https://github.com/ArunMeena-MCA/EduVerse",
+    liveLink: "https://eduverse-learn.vercel.app/",
+    images: ["/projects/EduVerse_1.png", "/projects/EduVerse_2.png", "/projects/EduVerse_3.png", "/projects/EduVerse_4.png", "/projects/EduVerse_5.png", "/projects/EduVerse_6.png", "/projects/EduVerse_7.png"],
+  },
+  {
+    id: "proj8",
+    title: "Campus Trade",
+    builtAt: "Personal Project",
+    thumbnail: "/projects/CampusTrade_1.png",
+    shortDescription: "MERN platform for students to buy, sell, and exchange items on campus.",
+    fullDescription:
+      "A full-stack web platform for buying, selling, and exchanging used goods within a college campus. Features secure authentication for registration and login with personalized profiles and transaction history, real-time messaging between buyers and sellers, and search/filter by category, title, and description — all backed by REST APIs built with Node.js, Express.js, and MongoDB/Mongoose.",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    github: "https://github.com/ArunMeena-MCA/Campus-Trade",
+    liveLink: "https://campustrade-frontend.onrender.com/",
+    images: ["/projects/CampusTrade_1.png", "/projects/CampusTrade_2.png", "/projects/CampusTrade_3.png", "/projects/CampusTrade_4.png", "/projects/CampusTrade_5.png", "/projects/CampusTrade_6.png"],
+  },
+  {
+    id: "proj9",
+    title: "Duplicate Question Detector",
+    builtAt: "Personal Project",
+    thumbnail: "/projects/duplicate-question-detector.png",
+    shortDescription: "NLP system that detects duplicate question pairs using engineered similarity features.",
+    fullDescription:
+      "An NLP-based duplicate-question detection system built on the Quora Question Pairs dataset. Engineered 20+ linguistic and semantic features — token overlap, fuzzy string matching, longest common substring, and bag-of-words — to capture question-pair similarity, then trained and tuned Random Forest, XGBoost, and Logistic Regression models with RandomizedSearchCV, reaching 79% accuracy on unseen question pairs. Deployed on Render with a scalable data-processing and model-training pipeline.",
+    tech: ["Python", "Scikit-learn", "XGBoost", "NLP"],
+    github: "https://github.com/ArunMeena-MCA/Duplicate-Question-Detector",
+    liveLink: "",
+    images: ["/projects/duplicate-question-detector.png"],
   },
 ];
 

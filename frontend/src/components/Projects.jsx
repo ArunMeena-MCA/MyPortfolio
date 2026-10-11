@@ -54,7 +54,14 @@ export default function Projects() {
                 )}
               </div>
 
+
               <div className="mt-4 flex items-center gap-3 text-xs text-muted">
+                {p.builtAt && (
+                  <div className="flex items-center gap-2 rounded-full bg-surface/40 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-muted">
+                    {/* <span className="text-violet-glow">Built at</span> */}
+                    <span className="text-ink text-green-300">{p.builtAt}</span>
+                  </div>
+                )}
                 {p.github && (
                   <span className="flex items-center gap-1">
                     <FiGithub size={13} /> Code

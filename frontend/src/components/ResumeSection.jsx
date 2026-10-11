@@ -36,7 +36,7 @@ export default function ResumeSection() {
         </div>
         <iframe
           title="Resume"
-          src={`${resumeUrl()}#page=1&toolbar=0&view=FitH`}
+          src={resumeUrl()}
           className="h-[85vh] w-full bg-panel"
         />
       </motion.div>

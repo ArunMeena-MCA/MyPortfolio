@@ -34,7 +34,9 @@ export default function ProjectModal({ project, onClose }) {
           >
             <FiX size={18} />
           </button>
-          <h3 className="absolute bottom-4 left-6 font-display text-2xl font-bold text-ink">{project.title}</h3>
+          <h3 className="absolute bottom-4 left-6 font-display text-2xl font-bold text-ink">
+            {project.title}
+          </h3>
         </div>
 
         <div className="p-6">
@@ -43,10 +45,14 @@ export default function ProjectModal({ project, onClose }) {
             {project.duration && <span>⏱ {project.duration}</span>}
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-ink/90">{project.fullDescription}</p>
+          <p className="mt-4 text-sm leading-relaxed text-ink/90">
+            {project.fullDescription}
+          </p>
 
           <div className="mt-5">
-            <p className="section-label font-mono text-xs uppercase tracking-widest text-violet-glow">Tech Stack</p>
+            <p className="section-label font-mono text-xs uppercase tracking-widest text-violet-glow">
+              Tech Stack
+            </p>
             <div className="mt-2 flex flex-wrap gap-2">
               {project.tech.map((t) => (
                 <Badge key={t}>{t}</Badge>
@@ -55,6 +61,12 @@ export default function ProjectModal({ project, onClose }) {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
+            {project.builtAt && (
+              <div className="flex items-center gap-2 rounded-full bg-surface/40 px-3 py-2 text-xs font-mono uppercase tracking-[0.2em] text-muted">
+                {/* <span className="text-violet-glow">Built at</span> */}
+                <span className="text-ink text-violet-glow">{project.builtAt}</span>
+              </div>
+            )}
             {project.github && (
               <a
                 href={project.github}

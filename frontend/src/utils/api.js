@@ -44,7 +44,16 @@ export const changeAnalyticsPassword = (currentPassword, newPassword) =>
     body: JSON.stringify({ currentPassword, newPassword }),
   });
 
-export const resumeUrl = () => `${API_BASE}/resume`;
+export const resumeUrl = () => {
+  const configuredUrl = import.meta.env.VITE_RESUME_URL;
+  if (configuredUrl) return configuredUrl;
+
+  if (typeof window !== "undefined" && window.location.origin) {
+    return `${window.location.origin}/resume.pdf`;
+  }
+
+  return `${API_BASE.replace(/\/$/, "")}/resume`;
+};
 
 export const fetchLeetCodeStats = () => request("/leetcode");
 export const fetchGfgStats = () => request("/gfg");
