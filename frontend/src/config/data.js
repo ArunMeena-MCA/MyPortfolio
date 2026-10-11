@@ -6,15 +6,15 @@
 
 export const personal_details = {
   name: "Arun Meena",
-  handle: "@yourhandle",
-  title: "Software Engineer",
-  tagline: "I build systems that see, learn, and scale.",
-  bio: "Software/ML engineer who enjoys turning research ideas into production systems — from computer-vision pipelines to distributed backends. Currently exploring opportunities where I can work across the AI/ML + backend stack.",
+  handle: "@arunmeena",
+  title: "Software Engineer - AI",
+  tagline: "Building AI agents, RAG systems, and scalable backend workflows that solve real business problems.",
+  bio: "Software Engineer specializing in AI/ML, LLM-based agents, RAG systems, and backend development, with experience building production-oriented AI solutions and scalable data processing pipelines. I build full-stack AI applications that automate complex workflows and deliver measurable business value.",
   location: "Bengaluru, India",
-  email: "Arunmeena.code@gmail.com",
-  phone: "+91 8719838082",
-  avatar: "../public/Avatar.jpeg", // place an image at frontend/public/avatar.png
-  resumeAvailable: true, // set false to hide the "View Resume" button
+  email: "arunmeena.mca@gmail.com",
+  phone: "+91-8719838082",
+  avatar: "",
+  resumeAvailable: true,
 };
 
 export const social_accounts = [
@@ -36,12 +36,6 @@ export const social_accounts = [
     url: "https://leetcode.com/u/Arun_Meena/",
     icon: "SiLeetcode",
   },
-  {
-    id: "instagram",
-    label: "Instagram",
-    url: "https://www.instagram.com/arun_meena_2k21/",
-    icon: "FaInstagram",
-  },
 ];
 
 export const educational_details = [
@@ -53,34 +47,49 @@ export const educational_details = [
     score: "CGPA: 8.19/10",
     highlight: "AIR 150 in NIMCET",
     description:
-      "Specialized in machine learning and distributed systems. Coursework included deep learning, computer vision, database systems, and algorithms.",
+      "Focused on AI, machine learning, distributed systems, database systems, and software engineering fundamentals.",
   },
   {
     id: "edu2",
-    degree: "Bachelor of Computer Application (BCA)",
+    degree: "Bachelor of Computer Applications (BCA)",
     institution: "School of Computer Science and IT, DAVV, Indore",
     duration: "2020 — 2023",
     score: "CGPA: 7.29/10",
     highlight: "",
-    description: "Built a strong foundation in data structures, algorithms, and software engineering fundamentals.",
+    description: "Built a strong foundation in programming, algorithms, databases, and practical software development.",
   },
 ];
 
 export const professional = [
   {
     id: "exp1",
-    role: "Engineering Trainee - Internship",
-    company: "OLA Electric — Battery Innovation Center",
+    role: "Software Engineer - AI",
+    company: "Profinch Solutions",
+    duration: "Aug 2026 — Present",
+    location: "Bengaluru, India",
+    description:
+      "Contribute to the AI Cell, delivering LLM-based agents, RAG solutions, and workflow automations for banking and financial services clients and internal products.",
+    highlights: [
+      "Built an HR Policy Assistant Agent using RAG with semantic search and agentic tool calling over Microsoft Teams and Zoho People, reducing employee HR query workload.",
+      "Developed an MT–MX Translator for banking clients to convert between legacy SWIFT MT and ISO 20022 MX message formats.",
+      "Delivered AI products and automation workflows for business-critical internal and client-facing systems.",
+    ],
+    tech: ["Python", "LangChain", "RAG", "AI Agents", "ChromaDB", "Semantic Search", "LLMs", "REST APIs"],
+  },
+  {
+    id: "exp2",
+    role: "Engineering Intern - Battery Innovation Centre",
+    company: "OLA Electric",
     duration: "Jan 2026 — Aug 2026",
     location: "Bengaluru, India",
     description:
-      "Worked on data automation pipelines, web applications, Machine learning models and multi-agent system to reduce manual efforts and errors in battery R&D operations.",
+      "Built data automation pipelines and AI-integrated applications for battery research workflows, reducing manual effort and time across lab operations.",
     highlights: [
-      "Built an automated data ingestion and monitoring pipeline, reduced processing time by 75%.",
-      "Developed a YOLO-based defect detection system for battery cell CT scans, achieving 87–92% accuracy.",
-      "Built multi-agent system to analyze R&D reports and assess patentability scope.",
+      "Built data automation pipelines for lab data extraction, preprocessing, and visualization, cutting processing time by 75%+ across 10,000+ jobs.",
+      "Developed a computer vision defect detection application using YOLO and deep learning to identify defects in lithium-ion cells from CT scans.",
+      "Delivered ML and AI-integrated applications with Django and React that automated research workflows.",
     ],
-    tech: ["Python", "Django", "Node.js", "React.js", "PostgreSQL", "Machine Learning", "Redis", "Celery", "YOLO", "LLMs", ],
+    tech: ["Python", "Django", "React.js", "YOLO", "Deep Learning", "Celery", "Redis", "WebSockets"],
   },
 ];
 
@@ -95,100 +104,40 @@ export const professional = [
 export const projects = [
   {
     id: "proj1",
-    title: "Patent Scope Analyzer (In Progress)",
-    thumbnail: "/projects/patent-analyzer.png",
+    title: "HR Assistant Agent",
+    thumbnail: "/projects/CTP_1.png",
     shortDescription:
-      "Multi-agent system that analyzes R&D reports and assesses patentability against existing filings.",
+      "AI-powered HR support system using RAG and agentic tool calling over internal employee systems.",
     fullDescription:
-      "A multi-agent system, currently in progress, that analyzes R&D reports to assess patentability scope — identifying novel, already-filed, and improvement-ready candidates. A summarization agent condenses lengthy R&D reports before downstream analysis, backed by a structured prior-art dataset scraped and cleaned from four major patent databases including USPTO and Lens. A planned vector-embedding similarity search will retrieve relevant prior art as context, feeding a final LLM agent that synthesizes the report summary, extracted patentable elements, and similar patents into a patentability readiness score.",
-    tech: ["Python", "LLM Agents", "Vector Embeddings", "NLP"],
+      "Built an AI-powered HR assistant using Retrieval-Augmented Generation (RAG) with LangChain, storing organizational HR documents as vector embeddings in ChromaDB for semantic retrieval. The solution uses Cohere Command A for grounded reasoning over retrieved context and integrates agentic tool calling with Microsoft Teams and Zoho People to support conversational access to HR information and employee services.",
+    tech: ["Python", "LangChain", "ChromaDB", "RAG", "AI Agents", "Cohere"],
     github: "",
     liveLink: "",
-    images: ["/projects/patent-analyzer.png"],
+    images: ["/projects/CTP_1.png"],
   },
   {
     id: "proj2",
     title: "Cell Defect Detection — CT Scan Defect Analysis System",
-    thumbnail: "/projects/defect-detection.png",
-    shortDescription: "YOLO-based pipeline that detects manufacturing defects in battery cell CT scans in real time.",
+    thumbnail: "/projects/CTP_1.png",
+    shortDescription: "YOLO-based defect detection pipeline for lithium-ion cell CT scans.",
     fullDescription:
-      "An automated defect-detection pipeline that processes CT-scan videos by breaking them into frames and analyzing each with custom-trained YOLO models. Trained on 2,000+ defect images with synthetic data augmentation, reaching 87–92% detection accuracy across defect types. Region segmentation with intersection-based filtering eliminates false positives outside inspection zones, a WebSocket-based streaming system surfaces only unique defects per frame in real time, and a React interface backed by a Django API visualizes live defect streams and per-frame results.",
+      "Built an automated CT scan video analysis pipeline that extracts frames and uses custom YOLO models trained on 2,000+ defect images with synthetic data augmentation, achieving 87–92% mAP. The system filters defects by inspection-zone intersection to reduce false positives and uses a WebSocket-based streaming layer to surface unique detections in real time, backed by a React interface and Django API for visualization and per-frame analysis.",
     tech: ["Python", "Django", "React.js", "YOLO", "WebSockets", "Computer Vision"],
     github: "",
     liveLink: "",
-    images: ["/projects/defect-detection.png"],
+    images: ["/projects/CTP_1.png"],
   },
   {
     id: "proj3",
     title: "Cell Test Pipeline — Lab Data Processing & Monitoring System",
     thumbnail: "/projects/CTP_1.png",
-    shortDescription: "Distributed pipeline automating ingestion and monitoring of lithium-ion cell testing data at scale.",
+    shortDescription: "Scalable lab data pipeline for automated ingestion, processing, and job monitoring.",
     fullDescription:
-      "An end-to-end pipeline that scans Google Drive (mounted via rclone), matches directories using regex, and extracts multi-job testing data from Excel files for lithium-ion cell testing teams. Eight job-specific processor functions parse the raw data, compute key parameters, and persist plot-ready data as Parquet files, with a five-state job tracker (Success, In Progress, Failed, Warning, Pending Retry) for full pipeline observability. Scaled to 10,000+ jobs by integrating Celery with Redis-backed queues for parallel worker execution across job types, cutting overall processing time by more than 75%. A React dashboard lets the testing team monitor job metrics and statuses, filterable by type, status, and date, in real time.",
-    tech: ["Django", "Celery", "Redis", "React.js"],
+      "Built an automated lab data pipeline that scans Google Drive mounted via rclone, matches directories using regex, and extracts multi-job testing data from Excel files for lithium-ion cell testing teams. The system uses eight job-specific processors to parse raw test data, calculate key parameters, and store plot-ready datasets as Parquet files, while Celery workers and Redis queues parallelize execution across 10,000+ jobs and reduce processing time by 75%+. A React dashboard provides real-time metrics and status monitoring for different job types.",
+    tech: ["Django", "Celery", "Redis", "React.js", "Python", "Parquet"],
     github: "",
     liveLink: "",
-    images: ["/projects/CTP_1.png", "/projects/CTP_2.png", "/projects/CTP_3.png","/projects/CTP_4.png","/projects/CTP_5.png"],
-  },
-  {
-    id: "proj4",
-    title: "Coating Parameter Optimization using Machine Learning",
-    thumbnail: "/projects/coating-optimization.png",
-    shortDescription: "ML system that predicts optimal electrode-coating parameters to cut material wastage.",
-    fullDescription:
-      "A machine-learning optimization system that predicts optimal pump speed and gap height for electrode coating from slurry properties and target mass loading. Random Forest and XGBoost regression models were trained and compared, with XGBoost selected for its superior predictive accuracy and generalization. Pairing the trained model with Differential Evolution optimization minimized operator trial iterations, achieving nearly a 3x reduction in electrode wastage and meaningfully improving coating process efficiency.",
-    tech: ["Python", "Scikit-learn", "XGBoost", "Random Forest"],
-    github: "",
-    liveLink: "",
-    images: ["/projects/coating-optimization.png"],
-  },
-  {
-    id: "proj5",
-    title: "EduVerse — Full-Stack Digital Learning Platform",
-    thumbnail: "/projects/EduVerse_1.png",
-    shortDescription: "MERN-stack platform for structured video lectures with secure uploads and student discussions.",
-    fullDescription:
-      "A digital learning platform built around structured video lectures — supporting secure uploads, student discussions and subscriptions, and an ad-free, distraction-free viewing experience. The backend is a modular Express.js + MongoDB service with REST APIs, Mongoose models, Multer for video metadata handling, and JWT + Bcrypt authentication. The frontend is a responsive React/Redux app styled with Tailwind CSS for seamless state management across devices.",
-    tech: ["React.js", "Redux", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "JWT"],
-    github: "https://github.com/ArunMeena-MCA/EduVerse",
-    liveLink: "https://eduverse-learn.vercel.app/",
-    images: ["/projects/EduVerse_1.png", "/projects/EduVerse_2.png", "/projects/EduVerse_3.png", "/projects/EduVerse_4.png", "/projects/EduVerse_5.png", "/projects/EduVerse_6.png", "/projects/EduVerse_7.png"],
-  },
-  {
-    id: "proj6",
-    title: "Campus Trade",
-    thumbnail: "/projects/CampusTrade_1.png",
-    shortDescription: "MERN platform for students to buy, sell, and exchange items on campus.",
-    fullDescription:
-      "A full-stack web platform for buying, selling, and exchanging used goods within a college campus. Features secure authentication for registration and login with personalized profiles and transaction history, real-time messaging between buyers and sellers, and search/filter by category, title, and description — all backed by REST APIs built with Node.js, Express.js, and MongoDB/Mongoose.",
-    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
-    github: "https://github.com/ArunMeena-MCA/Campus-Trade",
-    liveLink: "https://campustrade-frontend.onrender.com/",
-    images: ["/projects/CampusTrade_1.png", "/projects/CampusTrade_2.png", "/projects/CampusTrade_3.png", "/projects/CampusTrade_4.png", "/projects/CampusTrade_5.png", "/projects/CampusTrade_6.png"],
-  },
-  {
-    id: "proj7",
-    title: "Duplicate Question Detector",
-    thumbnail: "/projects/duplicate-question-detector.png",
-    shortDescription: "NLP system that detects duplicate question pairs using engineered similarity features.",
-    fullDescription:
-      "An NLP-based duplicate-question detection system built on the Quora Question Pairs dataset. Engineered 20+ linguistic and semantic features — token overlap, fuzzy string matching, longest common substring, and bag-of-words — to capture question-pair similarity, then trained and tuned Random Forest, XGBoost, and Logistic Regression models with RandomizedSearchCV, reaching 79% accuracy on unseen question pairs. Deployed on Render with a scalable data-processing and model-training pipeline.",
-    tech: ["Python", "Scikit-learn", "XGBoost", "NLP"],
-    github: "https://github.com/ArunMeena-MCA/Duplicate-Question-Detector",
-    liveLink: "",
-    images: ["/projects/duplicate-question-detector.png"],
-  },
-  {
-    id: "proj8",
-    title: "Forest Fire Prediction App",
-    thumbnail: "/projects/FFP_1.png",
-    shortDescription: "Full-stack ML app predicting the Fire Weather Index from meteorological data.",
-    fullDescription:
-      "A full-stack machine learning web app that predicts the Fire Weather Index (FWI) from meteorological data. Data was preprocessed and analyzed with NumPy and Pandas, and multiple regression algorithms (Linear, Ridge, Lasso, ElasticNet) were compared via cross-validation — Ridge Regression performed best at 98.26% accuracy and was integrated into the production pipeline. Deployed with a Flask backend (joblib-serialized model) on Render and a React frontend on Vercel.",
-    tech: ["Python", "NumPy", "Pandas", "Scikit-learn", "Flask", "React.js"],
-    github: "https://github.com/ArunMeena-MCA/Forest-Fire-Prediction-App",
-    liveLink: "https://algerian-fire-prediction-app.vercel.app/",
-    images: ["/projects/FFP_1.png"],
+    images: ["/projects/CTP_1.png", "/projects/CTP_2.png", "/projects/CTP_3.png", "/projects/CTP_4.png", "/projects/CTP_5.png"],
   },
 ];
 
