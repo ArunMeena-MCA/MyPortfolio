@@ -1,8 +1,16 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiX, FiGithub, FiExternalLink } from "react-icons/fi";
+import { FiX, FiGithub, FiExternalLink, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { Badge } from "./Education.jsx";
 
 export default function ProjectModal({ project, onClose }) {
+  const images = (project.images && project.images.length > 0 ? project.images : [project.thumbnail]).filter(Boolean);
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const currentImage = images[activeImageIndex] || project.thumbnail;
+
+  const goToPrevious = () => setActiveImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+  const goToNext = () => setActiveImageIndex((prev) => (prev + 1) % images.length);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -21,11 +29,36 @@ export default function ProjectModal({ project, onClose }) {
       >
         <div className="relative h-72 w-full bg-panel">
           <img
-            src={project.thumbnail}
+            src={currentImage}
             alt={project.title}
             onError={(e) => (e.target.style.display = "none")}
-            className="h-full w-full"
+            className="h-full w-full object-cover"
           />
+
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={goToPrevious}
+                aria-label="Previous project image"
+                className="absolute left-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-void/70 text-ink hover:text-cyan-glow"
+              >
+                <FiChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={goToNext}
+                aria-label="Next project image"
+                className="absolute right-3 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-void/70 text-ink hover:text-cyan-glow"
+              >
+                <FiChevronRight size={18} />
+              </button>
+              <div className="absolute bottom-3 right-3 rounded-full bg-void/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                {activeImageIndex + 1} / {images.length}
+              </div>
+            </>
+          )}
+
           <div className="absolute inset-0 bg-gradient-to-t from-void via-void/20 to-transparent" />
           <button
             onClick={onClose}
@@ -38,6 +71,23 @@ export default function ProjectModal({ project, onClose }) {
             {project.title}
           </h3>
         </div>
+
+        {images.length > 1 && (
+          <div className="flex gap-2 overflow-x-auto border-b border-border bg-panel/50 p-3">
+            {images.map((image, index) => (
+              <button
+                key={`${project.id}-${index}`}
+                type="button"
+                onClick={() => setActiveImageIndex(index)}
+                className={`h-16 w-20 shrink-0 overflow-hidden rounded-lg border transition-all ${
+                  index === activeImageIndex ? "border-cyan-glow shadow-glow" : "border-border"
+                }`}
+              >
+                <img src={image} alt={`${project.title} preview ${index + 1}`} className="h-full w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className="p-6">
           <div className="flex flex-wrap gap-4 font-mono text-xs text-muted">

@@ -13,24 +13,27 @@ export default function Projects() {
       <SectionHeading eyebrow="Projects" title="Things I've built" />
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p, i) => (
-          <motion.button
-            key={p.id}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
-            whileHover={{ y: -6 }}
-            onClick={() => setActive(p)}
-            className="glass group flex flex-col overflow-hidden rounded-xl text-left transition-shadow hover:shadow-glow"
-          >
-            <div className="relative h-52 w-full p-1 bg-panel">
-              <img
-                src={p.thumbnail}
-                alt={p.title}
-                onError={(e) => (e.target.style.display = "none")}
-                className="h-full w-full transition-transform duration-500 group-hover:scale-110"
-              />
+        {projects.map((p, i) => {
+          const coverImage = p.images?.[0] || p.thumbnail;
+
+          return (
+            <motion.button
+              key={p.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              whileHover={{ y: -6 }}
+              onClick={() => setActive(p)}
+              className="glass group flex flex-col overflow-hidden rounded-xl text-left transition-shadow hover:shadow-glow"
+            >
+              <div className="relative h-52 w-full p-1 bg-panel">
+                <img
+                  src={coverImage}
+                  alt={p.title}
+                  onError={(e) => (e.target.style.display = "none")}
+                  className="h-full w-full transition-transform duration-500 group-hover:scale-110"
+                />
               <div className="absolute inset-0 bg-gradient-to-t from-void/80 via-transparent to-transparent" />
               <div className="absolute right-3 top-3 grid h-8 w-8 place-items-center rounded-full bg-void/70 text-cyan-glow opacity-0 transition-opacity group-hover:opacity-100">
                 <FiArrowUpRight size={16} />
@@ -73,9 +76,10 @@ export default function Projects() {
                   </span>
                 )}
               </div>
-            </div>
-          </motion.button>
-        ))}
+              </div>
+            </motion.button>
+          );
+        })}
       </div>
 
       <AnimatePresence>
