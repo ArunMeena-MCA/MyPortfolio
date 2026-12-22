@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FiSend, FiCheckCircle } from "react-icons/fi";
+import { FiSend, FiCheck, FiMapPin, FiMail } from "react-icons/fi";
 import { personal_details } from "../config/data.js";
 import { sendMessage } from "../utils/api.js";
 import { getVisitorKey } from "../utils/fingerprint.js";
-import { SectionHeading } from "./Education.jsx";
+import { Section, SectionHeading, reveal } from "./Education.jsx";
 import SocialLinks from "./SocialLinks.jsx";
 
 export default function Contact() {
@@ -37,86 +37,72 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="mx-auto max-w-4xl px-6 py-24">
+    <Section id="contact">
       <SectionHeading eyebrow="Contact" title="Leave a message or suggestion" />
-      <p className="mt-4 max-w-xl text-muted">
-        Have a role, project, feedback, or just want to say hi? Drop your name and a message below —
-        I'll get notified right away and can reach you at{" "}
-        <span className="text-cyan-glow">{personal_details.email}</span> if I follow up.
-      </p>
+      <motion.p {...reveal(0.05)} className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
+        Have a role, project, feedback, or just want to say hi? Drop your name and a message below — I'll get notified right
+        away and can reach you at{" "}
+        <a href={`mailto:${personal_details.email}`} className="link-underline text-cyan-glow">
+          {personal_details.email}
+        </a>{" "}
+        if I follow up.
+      </motion.p>
 
-      <div className="mt-10 grid gap-10 md:grid-cols-5">
-        <motion.form
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5 }}
-          onSubmit={submit}
-          className="glass col-span-3 space-y-4 rounded-xl p-6"
-        >
+      <div className="mt-12 grid gap-5 md:grid-cols-5">
+        <motion.form {...reveal(0.1)} onSubmit={submit} className="card space-y-5 p-6 sm:p-7 md:col-span-3">
           <div>
-            <label className="mb-1 block font-mono text-xs uppercase tracking-widest text-muted">
-              Name <span className="text-cyan-glow">*</span>
+            <label htmlFor="contact-name" className="mb-2 block text-sm text-ink">
+              Name
             </label>
-            <input
-              required
-              value={form.name}
-              onChange={update("name")}
-              placeholder="Your name"
-              className="w-full rounded-lg border border-border bg-surface/60 px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-cyan-glow/60"
-            />
+            <input id="contact-name" required value={form.name} onChange={update("name")} placeholder="Your name" className="field" />
           </div>
           <div>
-            <label className="mb-1 block font-mono text-xs uppercase tracking-widest text-muted">
-              Message / Suggestion <span className="text-cyan-glow">*</span>
+            <label htmlFor="contact-message" className="mb-2 block text-sm text-ink">
+              Message / Suggestion
             </label>
             <textarea
+              id="contact-message"
               required
-              rows={4}
+              rows={5}
               value={form.message}
               onChange={update("message")}
               placeholder="What's on your mind?"
-              className="w-full resize-none rounded-lg border border-border bg-surface/60 px-4 py-2.5 text-sm text-ink outline-none transition-colors focus:border-cyan-glow/60"
+              className="field resize-none"
             />
           </div>
 
-          <button
-            type="submit"
-            disabled={status === "sending"}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-cyan-glow to-violet-glow px-6 py-3 font-semibold text-void shadow-glow transition-transform hover:scale-[1.02] disabled:opacity-60"
-          >
-            {status === "sent" ? (
-              <>
-                <FiCheckCircle /> Message sent
-              </>
-            ) : (
-              <>
-                <FiSend /> {status === "sending" ? "Sending..." : "Send message"}
-              </>
-            )}
-          </button>
-
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            {error ? <p className="text-sm text-rose-400">{error}</p> : <span className="text-xs text-muted">Both fields are required.</span>}
+            <button type="submit" disabled={status === "sending"} className="btn-primary">
+              {status === "sent" ? (
+                <>
+                  <FiCheck size={15} /> Message sent
+                </>
+              ) : (
+                <>
+                  {status === "sending" ? "Sending…" : "Send message"} <FiSend size={14} />
+                </>
+              )}
+            </button>
+          </div>
         </motion.form>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="glass col-span-2 flex flex-col justify-between rounded-xl p-6"
-        >
+        <motion.div {...reveal(0.16)} className="card flex flex-col justify-between p-6 sm:p-7 md:col-span-2">
           <div>
-            <p className="font-mono text-xs uppercase tracking-widest text-violet-glow">Elsewhere</p>
-            <p className="mt-2 text-sm text-muted">Find me around the web:</p>
+            <p className="eyebrow text-violet-glow">Elsewhere</p>
+            <p className="mt-3 text-sm text-muted">Find me around the web:</p>
             <SocialLinks className="mt-4" />
           </div>
-          <div className="mt-8 space-y-1 font-mono text-xs text-muted">
-            <p>📍 {personal_details.location}</p>
-            <p>✉️ {personal_details.email}</p>
+          <div className="mt-10 space-y-2.5 border-t border-border pt-5 text-sm text-muted">
+            <p className="flex items-center gap-2.5">
+              <FiMapPin size={14} /> {personal_details.location}
+            </p>
+            <a href={`mailto:${personal_details.email}`} className="flex items-center gap-2.5 transition-colors hover:text-ink">
+              <FiMail size={14} /> {personal_details.email}
+            </a>
           </div>
         </motion.div>
       </div>
-    </section>
+    </Section>
   );
 }

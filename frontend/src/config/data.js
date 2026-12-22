@@ -14,6 +14,8 @@ export const personal_details = {
   email: "arunmeena.mca@gmail.com",
   avatar: "",
   resumeAvailable: true,
+  // Shown as "Core stack" in the Resume section: main skills only.
+  coreStack: ["AI Agents", "LLMs", "RAG", "Machine Learning", "Python", "Django", "Node.js", "React.js"],
 };
 
 export const social_accounts = [
@@ -46,7 +48,7 @@ export const educational_details = [
     score: "CGPA: 8.19/10",
     highlight: "AIR 150 in NIMCET",
     description:
-      "Focused on AI, machine learning, distributed systems, database systems, and software engineering fundamentals.",
+      "Postgraduate study at one of India's premier NITs, admitted through NIMCET with an All India Rank of 150. Coursework centred on machine learning and AI, distributed systems, advanced database systems, algorithms, and software engineering. Applied it in hands-on AI and full-stack projects, and completed the final semester as an Engineering Intern at OLA Electric's Battery Innovation Centre, building production data pipelines and computer-vision tools.",
   },
   {
     id: "edu2",
@@ -55,7 +57,8 @@ export const educational_details = [
     duration: "2020 — 2023",
     score: "CGPA: 7.29/10",
     highlight: "",
-    description: "Built a strong foundation in programming, algorithms, databases, and practical software development.",
+    description:
+      "Undergraduate degree that built the core of computer science: programming in C, C++ and Java, data structures and algorithms, object-oriented design, database management systems, operating systems, computer networks, and web development. Started competitive programming here and built academic projects that turned these fundamentals into working software.",
   },
 ];
 
@@ -69,11 +72,12 @@ export const professional = [
     description:
       "Contribute to the AI Cell, delivering LLM-based agents, RAG solutions, and workflow automations for banking and financial services clients and internal products.",
     highlights: [
+      "Built TradeEagle, an AI-powered platform that verifies Letter of Credit trade documents against the SWIFT MT700 and 63 UCP 600 / ISBP 821 rules, with every finding linked to evidence on the page.",
       "Built an HR Policy Assistant Agent using RAG with semantic search and agentic tool calling over Microsoft Teams and Zoho People, reducing employee HR query workload.",
       "Developed an MT–MX Translator for banking clients to convert between legacy SWIFT MT and ISO 20022 MX message formats.",
       "Delivered AI products and automation workflows for business-critical internal and client-facing systems.",
     ],
-    tech: ["Python", "LangChain", "RAG", "AI Agents", "ChromaDB", "Semantic Search", "LLMs", "REST APIs"],
+    tech: ["Python", "JAVA", "JavaScript", "TypeScript", "FastAPI", "Next.js", "LangChain", "RAG", "AI Agents", "ChromaDB", "Semantic Search", "LLMs", "Claude", "OpenAI GPT", "Gemini", "OCR", "REST APIs", "Django", "Spring Boot", "React.js", "Node.js", "PostgreSQL", "Celery", "Redis", "Docker", "Kubernetes", "Git", "GitHub", "CI/CD"],
   },
   {
     id: "exp2",
@@ -88,7 +92,7 @@ export const professional = [
       "Developed a computer vision defect detection application using YOLO and deep learning to identify defects in lithium-ion cells from CT scans.",
       "Delivered ML and AI-integrated applications with Django and React that automated research workflows.",
     ],
-    tech: ["Python", "Django", "React.js", "YOLO", "Deep Learning", "Celery", "Redis", "WebSockets"],
+    tech: ["Python", "JavaScript", "Django", "React.js", "Node.js", "YOLO", "Deep Learning", "Machine Learning", "GenAI", "LLMs", "Celery", "Redis", "PostgreSQL", "Data Automation Pipelines", "WebSockets", "Git", "GitHub", "CI/CD"],
   },
 ];
 
@@ -101,6 +105,49 @@ export const professional = [
 // non-empty URL is set.
 // -----------------------------------------------------------------------------
 export const projects = [
+  {
+    id: "proj-tradeeagle",
+    title: "TradeEagle — AI-Powered Trade Document Verification Platform",
+    builtAt: "Profinch Solutions",
+    thumbnail: "/projects/tradeeagle/landing.jpg",
+    shortDescription:
+      "Multi-bank platform that uses AI to examine Letter of Credit documents against the SWIFT MT700 and a 63-rule UCP 600 / ISBP 821 engine, with every finding linked to evidence on the page.",
+    fullDescription:
+      "Multi-bank platform that automates Letter of Credit (LC) document examination for banks. It uses AI to read, classify and extract data from trade documents (invoices, bills of lading, insurance, certificates of origin), then checks them against the SWIFT MT700 LC and a 63-rule engine based on UCP 600 / ISBP 821. Examiners review only the flagged discrepancies, each linked to highlighted evidence on the document.",
+    highlights: [
+      "Built an end-to-end AI verification pipeline (upload → OCR → classification → extraction → rule checks → examiner review), designed to cut manual document-checking effort by an estimated ~70–80% (from 1–2 hours to about 15–20 minutes per LC set, in line with similar AI trade-finance tools).",
+      "Implemented a 63-rule engine (UCP 600 / ISBP 821) that checks values within each document, compares documents with each other and treats the MT700 LC as the source of truth. It targets the 60–70% of LC presentations that the industry reports are rejected for discrepancies on first submission.",
+      "Built a vendor-neutral AI layer supporting Claude, OpenAI and Gemini. It starts with a low-cost model and re-reads only poorly read documents with a stronger one, at about $0.005 per page, a fraction of the cost of an examiner's time.",
+      "Added evidence grounding: every extracted value is matched to its location on the PDF page, so examiners can click a finding and see the source text highlighted. This reduces AI-invented values and supports audit-ready decisions.",
+      "Built an admin AI-configuration module where each bank chooses its AI vendor and model and stores its own API keys, encrypted with AES-256-GCM. Changes take effect without redeploying.",
+      "Engineered bank-grade security: OIDC single sign-on with role-based access, each bank's data kept separate by Postgres row-level security, encryption at rest, a tamper-evident hash-chained audit log, sanctions screening, document-authenticity checks and per-call AI cost tracking.",
+      "Set up CI/CD with about 412 automated tests, lint and type checks, a test run against real Postgres, dependency auditing, Docker images and Helm deployment to Kubernetes.",
+    ],
+    architecture:
+      "A Next.js web app talks to a FastAPI service, and Celery workers run the processing pipeline. All AI calls go through one gateway that handles model routing, fallback, retries and cost tracking, with PostgreSQL for each bank's separate data and the audit trail.",
+    tech: [
+      "Python",
+      "FastAPI",
+      "Next.js 15",
+      "React",
+      "TypeScript",
+      "PostgreSQL",
+      "Celery",
+      "Redis",
+      "Docker",
+      "Anthropic Claude",
+      "OCR",
+    ],
+    github: "",
+    liveLink: "",
+    images: [
+      "/projects/tradeeagle/landing.jpg",
+      "/projects/tradeeagle/login.jpg",
+      "/projects/tradeeagle/dashboard.jpg",
+      "/projects/tradeeagle/document-review.jpg",
+      "/projects/tradeeagle/evidence-viewer.jpg",
+    ],
+  },
   {
     id: "proj1",
     title: "HR Assistant Agent",

@@ -62,12 +62,12 @@ function LoginGate({ onSuccess }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         onSubmit={submit}
-        className="glass w-full max-w-sm rounded-2xl p-8"
+        className="card w-full max-w-sm rounded-2xl p-8"
       >
         <div className="mb-4 grid h-12 w-12 place-items-center rounded-full border border-cyan-glow/40 text-cyan-glow">
           <FiLock size={20} />
         </div>
-        <h1 className="font-display text-xl font-bold text-ink">Analytics access</h1>
+        <h1 className="text-xl font-semibold tracking-tight text-ink">Analytics access</h1>
         <p className="mt-1 text-sm text-muted">Enter the admin password to view visitor data.</p>
 
         <input
@@ -76,14 +76,14 @@ function LoginGate({ onSuccess }) {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
-          className="mt-6 w-full rounded-lg border border-border bg-surface/60 px-4 py-2.5 text-sm text-ink outline-none focus:border-cyan-glow/60"
+          className="mt-6 w-full field"
         />
         {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
 
         <button
           type="submit"
           disabled={loading}
-          className="mt-4 w-full rounded-lg bg-gradient-to-r from-cyan-glow to-violet-glow px-4 py-2.5 text-sm font-semibold text-void disabled:opacity-60"
+          className="btn-primary mt-4 w-full"
         >
           {loading ? "Checking..." : "Unlock"}
         </button>
@@ -121,30 +121,30 @@ function Dashboard({ onLogout }) {
     <div className="mx-auto max-w-6xl px-6 py-16">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="section-label font-mono text-xs uppercase tracking-widest text-violet-glow">Admin</p>
-          <h1 className="mt-1 font-display text-3xl font-bold text-ink">Visitor Analytics</h1>
+          <p className="eyebrow">Admin</p>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-ink">Visitor Analytics</h1>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => setShowInbox(true)}
-            className="relative flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-cyan-glow"
+            className="relative flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-ink"
           >
             <FiInbox size={14} /> Inbox
             {messages.length > 0 && (
-              <span className="absolute -right-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-gradient-to-r from-cyan-glow to-violet-glow text-[10px] font-bold text-void">
+              <span className="absolute -right-2 -top-2 grid h-5 w-5 place-items-center rounded-full bg-ink text-[10px] font-semibold text-void">
                 {messages.length}
               </span>
             )}
           </button>
           <button
             onClick={load}
-            className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-cyan-glow"
+            className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-ink"
           >
             <FiRefreshCw size={14} /> Refresh
           </button>
           <button
             onClick={() => setShowPwForm((s) => !s)}
-            className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-cyan-glow"
+            className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm text-muted hover:text-ink"
           >
             <FiKey size={14} /> Password
           </button>
@@ -167,15 +167,15 @@ function Dashboard({ onLogout }) {
       </div>
 
       {dailyVisits?.length > 0 && (
-        <div className="glass mt-6 rounded-xl p-5">
-          <p className="mb-3 font-mono text-xs uppercase tracking-widest text-muted">Visits per day (recent)</p>
+        <div className="card mt-6 rounded-xl p-5">
+          <p className="mb-3 font-mono text-xs uppercase tracking-label text-muted">Visits per day (recent)</p>
           <div className="flex items-end gap-1.5" style={{ height: 90 }}>
             {[...dailyVisits].reverse().map((d) => {
               const max = Math.max(...dailyVisits.map((x) => x.count), 1);
               return (
                 <div key={d.day} title={`${d.day}: ${d.count}`} className="flex-1">
                   <div
-                    className="rounded-t bg-gradient-to-t from-cyan-glow/60 to-violet-glow/60"
+                    className="rounded-t bg-cyan-glow/60 transition-colors hover:bg-cyan-glow"
                     style={{ height: `${(d.count / max) * 80 + 4}px` }}
                   />
                 </div>
@@ -190,7 +190,7 @@ function Dashboard({ onLogout }) {
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`px-4 py-2 font-mono text-xs uppercase tracking-widest ${
+            className={`px-4 py-2 font-mono text-xs uppercase tracking-label ${
               tab === t ? "border-b-2 border-cyan-glow text-cyan-glow" : "text-muted"
             }`}
           >
@@ -229,21 +229,21 @@ function InboxModal({ messages, onClose }) {
         exit={{ opacity: 0, scale: 0.96, y: 10 }}
         transition={{ duration: 0.2 }}
         onClick={(e) => e.stopPropagation()}
-        className="glass flex h-[75vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl"
+        className="card flex h-[75vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl"
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-2">
             {selected && (
               <button
                 onClick={() => setSelected(null)}
-                className="mr-1 text-muted hover:text-cyan-glow"
+                className="mr-1 text-muted hover:text-ink"
                 aria-label="Back to inbox"
               >
                 <FiArrowLeft size={16} />
               </button>
             )}
             <FiInbox className="text-cyan-glow" />
-            <h3 className="font-display text-sm font-semibold text-ink">
+            <h3 className="text-sm font-medium tracking-tight text-ink">
               {selected ? "Message" : `Inbox (${messages.length})`}
             </h3>
           </div>
@@ -255,7 +255,7 @@ function InboxModal({ messages, onClose }) {
         <div className="flex-1 overflow-y-auto">
           {selected ? (
             <div className="p-6">
-              <p className="font-display text-lg font-semibold text-ink">{selected.name}</p>
+              <p className="text-lg font-medium tracking-tight text-ink">{selected.name}</p>
               {selected.email && <p className="text-sm text-cyan-glow">{selected.email}</p>}
               <p className="mt-1 font-mono text-[11px] text-muted">{fmt(selected.created_at)}</p>
               <p className="mt-4 whitespace-pre-wrap text-sm leading-relaxed text-ink/90">{selected.message}</p>
@@ -288,10 +288,10 @@ function InboxModal({ messages, onClose }) {
 
 function StatCard({ icon, label, value }) {
   return (
-    <div className="glass rounded-xl p-5">
+    <div className="card rounded-xl p-5">
       <div className="mb-2 text-cyan-glow">{icon}</div>
-      <p className="font-display text-2xl font-bold text-ink">{value}</p>
-      <p className="font-mono text-[11px] uppercase tracking-widest text-muted">{label}</p>
+      <p className="text-2xl font-semibold tracking-tight text-ink">{value}</p>
+      <p className="font-mono text-[11px] uppercase tracking-label text-muted">{label}</p>
     </div>
   );
 }
@@ -305,7 +305,7 @@ function VisitorsTable({ visitors }) {
   return (
     <table className="w-full text-left text-sm">
       <thead>
-        <tr className="font-mono text-[11px] uppercase tracking-widest text-muted">
+        <tr className="font-mono text-[11px] uppercase tracking-label text-muted">
           <th className="py-2 pr-4">Visitor</th>
           <th className="py-2 pr-4">Name / Email</th>
           <th className="py-2 pr-4">IP</th>
@@ -349,7 +349,7 @@ function VisitsTable({ visits }) {
   return (
     <table className="w-full text-left text-sm">
       <thead>
-        <tr className="font-mono text-[11px] uppercase tracking-widest text-muted">
+        <tr className="font-mono text-[11px] uppercase tracking-label text-muted">
           <th className="py-2 pr-4">Visitor</th>
           <th className="py-2 pr-4">Page</th>
           <th className="py-2 pr-4">IP</th>
@@ -381,7 +381,7 @@ function MessagesTable({ messages }) {
   return (
     <div className="space-y-3">
       {messages.map((m) => (
-        <div key={m.id} className="glass rounded-xl p-4">
+        <div key={m.id} className="card rounded-xl p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-semibold text-ink">
               {m.name} {m.email && <span className="text-muted">· {m.email}</span>}
@@ -413,14 +413,14 @@ function ChangePasswordForm({ onDone }) {
   };
 
   return (
-    <form onSubmit={submit} className="glass mb-6 flex flex-wrap items-end gap-3 rounded-xl p-4">
+    <form onSubmit={submit} className="card mb-6 flex flex-wrap items-end gap-3 rounded-xl p-4">
       <div>
         <label className="mb-1 block font-mono text-[11px] text-muted">Current password</label>
         <input
           type="password"
           value={current}
           onChange={(e) => setCurrent(e.target.value)}
-          className="rounded-lg border border-border bg-surface/60 px-3 py-2 text-sm text-ink outline-none focus:border-cyan-glow/60"
+          className="field w-auto py-2"
         />
       </div>
       <div>
@@ -429,10 +429,10 @@ function ChangePasswordForm({ onDone }) {
           type="password"
           value={next}
           onChange={(e) => setNext(e.target.value)}
-          className="rounded-lg border border-border bg-surface/60 px-3 py-2 text-sm text-ink outline-none focus:border-cyan-glow/60"
+          className="field w-auto py-2"
         />
       </div>
-      <button className="rounded-lg bg-gradient-to-r from-cyan-glow to-violet-glow px-4 py-2 text-sm font-semibold text-void">
+      <button className="btn-primary">
         Update
       </button>
       {msg && <span className="text-xs text-muted">{msg}</span>}

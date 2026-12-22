@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { FiFileText, FiArrowDown } from "react-icons/fi";
+import { FiArrowDown, FiArrowRight, FiFileText } from "react-icons/fi";
 import { personal_details } from "../config/data.js";
 import SocialLinks from "./SocialLinks.jsx";
 
@@ -21,95 +21,80 @@ function useTypewriter(text, speed = 45) {
   return output;
 }
 
+const EASE = [0.22, 1, 0.36, 1];
+const rise = (delay) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay, ease: EASE },
+});
+
 export default function Hero() {
   const typed = useTypewriter(personal_details.title, 40);
+  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <section id="hero" className="relative flex min-h-screen flex-col items-center justify-center px-6">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5"
-      >
-        <span className="h-2 w-2 animate-pulse rounded-full bg-mint" />
-        <span className="font-mono text-xs text-muted">open for opportunities</span>
-      </motion.div>
-
+    <section id="hero" className="relative isolate flex min-h-[100svh] flex-col items-center justify-center px-6 pb-24 pt-28">
       {personal_details.avatar && (
         <motion.img
-          initial={{ opacity: 0, scale: 0.85 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.8, delay: 0.05, ease: EASE }}
           src={personal_details.avatar}
           alt={personal_details.name}
           onError={(e) => (e.target.style.display = "none")}
-          className="mb-6 h-48 w-40 animate-float rounded-lg border-2 border-cyan-glow/50 object-cover shadow-glow"
+          className="mb-8 h-40 w-32 rounded-2xl border border-border object-cover shadow-lift"
         />
       )}
 
       <motion.h1
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.15 }}
-        className="text-center font-display text-4xl font-bold tracking-tight sm:text-6xl"
+        {...rise(0.1)}
+        className="text-center text-[44px] font-semibold leading-[1.02] tracking-tightest text-ink sm:text-7xl lg:text-[88px]"
       >
-        Hi, I'm <span className="text-gradient">{personal_details.name}</span>
+        <span className="text-ink/90">Hi, I'm</span>
+        <br className="sm:hidden" /> <span className="text-gradient">{personal_details.name}</span>
       </motion.h1>
 
-      <div className="mt-4 h-7 font-mono text-sm text-cyan-glow sm:text-base">
-        <span className="text-muted">$ whoami →</span> {typed}
-        <span className="ml-0.5 animate-pulse">▌</span>
-      </div>
+      <motion.div {...rise(0.2)} className="mt-6 h-6 font-mono text-sm sm:text-base">
+        <span className="text-cyan-glow">{typed}</span>
+        <span className="ml-0.5 inline-block h-4 w-[7px] translate-y-[3px] animate-pulse bg-cyan-glow/70" />
+      </motion.div>
 
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.5 }}
-        className="mt-6 max-w-xl text-center text-muted"
-      >
+      <motion.p {...rise(0.3)} className="mt-6 max-w-lg text-balance text-center text-base leading-relaxed text-muted sm:text-lg">
         {personal_details.tagline}
       </motion.p>
 
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.7 }}
-        className="mt-8 flex flex-wrap items-center justify-center gap-4"
-      >
+      <motion.div {...rise(0.4)} className="mt-10 flex flex-wrap items-center justify-center gap-3">
         {personal_details.resumeAvailable && (
-          <button
-            onClick={() => document.getElementById("resume")?.scrollIntoView({ behavior: "smooth" })}
-            className="group flex items-center gap-2 rounded-lg bg-gradient-to-r from-cyan-glow to-violet-glow px-6 py-3 font-semibold text-void shadow-glow transition-transform hover:scale-105"
-          >
-            <FiFileText className="transition-transform group-hover:-translate-y-0.5" />
+          <button onClick={() => scrollTo("resume")} className="btn-primary group">
+            <FiFileText size={15} />
             View Resume
           </button>
         )}
-        <button
-          onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-          className="rounded-lg border border-border px-6 py-3 font-semibold bg-surface text-ink transition-colors hover:border-cyan-glow/60 hover:text-cyan-glow"
-        >
+        <button onClick={() => scrollTo("projects")} className="btn-ghost group">
           View Projects
+          <FiArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-0.5" />
         </button>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.9 }}
-      >
-        <SocialLinks className="mt-8" />
+      <motion.div {...rise(0.5)}>
+        <SocialLinks className="mt-10" />
       </motion.div>
 
       <motion.button
-        onClick={() => document.getElementById("education")?.scrollIntoView({ behavior: "smooth" })}
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity }}
-        className="absolute bottom-8 text-muted"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1 }}
+        onClick={() => scrollTo("coding")}
+        className="btn-ghost absolute bottom-8 !h-11 !w-11 !p-0 text-muted hover:!text-ink"
         aria-label="Scroll down"
       >
-        <FiArrowDown size={22} />
+        <motion.span
+          className="grid place-items-center"
+          animate={{ y: [0, 4, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <FiArrowDown size={18} />
+        </motion.span>
       </motion.button>
     </section>
   );
