@@ -23,7 +23,11 @@ const allowedOrigins = [
   "http://127.0.0.1:5174",
   "https://my-portfolio-a-one.vercel.app",
   process.env.CLIENT_ORIGIN,
-].filter(Boolean);
+]
+  .filter(Boolean)
+  // Browsers send the origin without a trailing slash; a stray "/" in config
+  // would otherwise make every cross-site request fail CORS.
+  .map((o) => o.replace(/\/+$/, ""));
 
 const isLocalhostOrigin = (origin) => {
   if (!origin) return true;
