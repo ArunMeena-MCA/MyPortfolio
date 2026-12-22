@@ -88,7 +88,7 @@ export default function Hero() {
         )}
         <button
           onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
-          className="rounded-lg border border-border px-6 py-3 font-semibold text-ink bg-gray-900 transition-colors hover:border-cyan-glow/60 hover:text-cyan-glow"
+          className="rounded-lg border border-border px-6 py-3 font-semibold bg-surface text-ink transition-colors hover:border-cyan-glow/60 hover:text-cyan-glow"
         >
           View Projects
         </button>

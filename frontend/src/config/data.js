@@ -12,7 +12,6 @@ export const personal_details = {
   bio: "Software Engineer specializing in AI/ML, LLM-based agents, RAG systems, and backend development, with experience building production-oriented AI solutions and scalable data processing pipelines. I build full-stack AI applications that automate complex workflows and deliver measurable business value.",
   location: "Bengaluru, India",
   email: "arunmeena.mca@gmail.com",
-  phone: "+91-8719838082",
   avatar: "",
   resumeAvailable: true,
 };
@@ -106,7 +105,7 @@ export const projects = [
     id: "proj1",
     title: "HR Assistant Agent",
     builtAt: "Profinch Solutions",
-    thumbnail: "/projects/HRAssistant.png",
+    thumbnail: "/projects/HRAssistant.svg",
     shortDescription:
       "AI-powered HR support system using RAG and agentic tool calling over internal employee systems.",
     fullDescription:
@@ -114,34 +113,34 @@ export const projects = [
     tech: ["Python", "LangChain", "ChromaDB", "RAG", "AI Agents", "Cohere"],
     github: "",
     liveLink: "",
-    images: ["/projects/HRAssistant.png"],
+    images: ["/projects/HRAssistant.svg"],
   },
   {
     id: "proj2",
     title: "MT <-> MX Converter",
     builtAt: "Profinch Solutions",
-    thumbnail: "/projects/MTMX.png",
+    thumbnail: "/projects/MTMX.svg",
     shortDescription:
-      "AI-enabled MT/MX translation layer that converts Swift MT messages to ISO 20022 MX format with validation and status tracking.",
+      "AI-enabled translation layer that converts between SWIFT MT messages and ISO 20022 MX format in both directions, with validation and status tracking.",
     fullDescription:
       "MT <-> MX Converter is a banking integration layer that reads MT message text files from Oracle FlexCube, applies YAML-defined MT-to-MX and MX-to-MT mapping rules, and passes the input to an LLM API for translation. The application uses YAML-driven business mapping definitions based on SWIFT standards and converts legacy MT messages into MX XML, then validates the result using YAML-defined validation rules over the generated XML before storing the final output into the FlexCube destination folder and updating the transaction status on the frontend dashboard. This project bridges legacy financial messaging with modern ISO 20022 ecosystems using LLMs, structured mapping definitions, and validation workflows.",
     tech: ["Python", "LLM APIs", "YAML", "Oracle FlexCube", "XML", "Validation Rules", "SWIFT Standards"],
     github: "",
     liveLink: "",
-    images: ["/projects/MTMX.png"],
+    images: ["/projects/MTMX.svg"],
   },
   {
     id: "proj3",
     title: "Cell Defect Detection — CT Scan Defect Analysis System",
     builtAt: "OLA Electric",
-    thumbnail: "/projects/CDD.png",
+    thumbnail: "/projects/CDD.svg",
     shortDescription: "YOLO-based defect detection pipeline for lithium-ion cell CT scans.",
     fullDescription:
       "Built an automated CT scan video analysis pipeline that extracts frames and uses custom YOLO models trained on 2,000+ defect images with synthetic data augmentation, achieving 87–92% mAP. The system filters defects by inspection-zone intersection to reduce false positives and uses a WebSocket-based streaming layer to surface unique detections in real time, backed by a React interface and Django API for visualization and per-frame analysis.",
     tech: ["Python", "Django", "React.js", "YOLO", "WebSockets", "Computer Vision"],
     github: "",
     liveLink: "",
-    images: ["/projects/CDD.png"],
+    images: ["/projects/CDD.svg"],
   },
   {
     id: "proj4",
@@ -160,28 +159,28 @@ export const projects = [
     id: "proj5",
     title: "Patent Scope Analyzer",
     builtAt: "OLA Electric",
-    thumbnail: "/projects/patent-analyzer.png",
+    thumbnail: "/projects/patent-analyzer.svg",
     shortDescription:
       "Multi-agent system that analyzes R&D reports and assesses patentability against existing filings.",
     fullDescription:
-      "A multi-agent system, currently in progress, that analyzes R&D reports to assess patentability scope — identifying novel, already-filed, and improvement-ready candidates. A summarization agent condenses lengthy R&D reports before downstream analysis, backed by a structured prior-art dataset scraped and cleaned from four major patent databases including USPTO and Lens. A planned vector-embedding similarity search will retrieve relevant prior art as context, feeding a final LLM agent that synthesizes the report summary, extracted patentable elements, and similar patents into a patentability readiness score.",
+      "A multi-agent system, built as a prototype during the internship, that analyzes R&D reports to assess patentability scope — identifying novel, already-filed, and improvement-ready candidates. A summarization agent condenses lengthy R&D reports before downstream analysis, backed by a structured prior-art dataset scraped and cleaned from four major patent databases including USPTO and Lens. The design adds a vector-embedding similarity search to retrieve relevant prior art as context, feeding a final LLM agent that synthesizes the report summary, extracted patentable elements, and similar patents into a patentability readiness score.",
     tech: ["Python", "LangChain", "LLM Agents", "Vector Embeddings", "NLP"],
     github: "",
     liveLink: "",
-    images: ["/projects/patent-analyzer.png"],
+    images: ["/projects/patent-analyzer.svg"],
   },
   {
     id: "proj6",
     title: "Coating Parameter Optimization using Machine Learning",
     builtAt: "OLA Electric",
-    thumbnail: "/projects/coating-optimization.png",
+    thumbnail: "/projects/coating-optimization.svg",
     shortDescription: "ML system that predicts optimal electrode-coating parameters to cut material wastage.",
     fullDescription:
       "A machine-learning optimization system that predicts optimal pump speed and gap height for electrode coating from slurry properties and target mass loading. Random Forest and XGBoost regression models were trained and compared, with XGBoost selected for its superior predictive accuracy and generalization. Pairing the trained model with Differential Evolution optimization minimized operator trial iterations, achieving nearly a 3x reduction in electrode wastage and meaningfully improving coating process efficiency.",
     tech: ["Python", "Scikit-learn", "XGBoost", "Random Forest"],
     github: "",
     liveLink: "",
-    images: ["/projects/coating-optimization.png"],
+    images: ["/projects/coating-optimization.svg"],
   },
   {
     id: "proj7",
@@ -213,30 +212,33 @@ export const projects = [
     id: "proj9",
     title: "Duplicate Question Detector",
     builtAt: "Personal Project",
-    thumbnail: "/projects/duplicate-question-detector.png",
+    thumbnail: "/projects/duplicate-question-detector.svg",
     shortDescription: "NLP system that detects duplicate question pairs using engineered similarity features.",
     fullDescription:
-      "An NLP-based duplicate-question detection system built on the Quora Question Pairs dataset. Engineered 20+ linguistic and semantic features — token overlap, fuzzy string matching, longest common substring, and bag-of-words — to capture question-pair similarity, then trained and tuned Random Forest, XGBoost, and Logistic Regression models with RandomizedSearchCV, reaching 79% accuracy on unseen question pairs. Deployed on Render with a scalable data-processing and model-training pipeline.",
+      "An NLP-based duplicate-question detection system built on the Quora Question Pairs dataset. Engineered 20+ linguistic and semantic features — token overlap, fuzzy string matching, longest common substring, and bag-of-words — to capture question-pair similarity, then trained and tuned Random Forest, XGBoost, and Logistic Regression models with RandomizedSearchCV, reaching 79% accuracy on unseen question pairs, with a reusable data-processing and model-training pipeline.",
     tech: ["Python", "Scikit-learn", "XGBoost", "NLP"],
     github: "https://github.com/ArunMeena-MCA/Duplicate-Question-Detector",
     liveLink: "",
-    images: ["/projects/duplicate-question-detector.png"],
+    images: ["/projects/duplicate-question-detector.svg"],
   },
 ];
 
 export const leetcode_manual_stats = {
-  totalSolved: 535, // TODO: fill in your real total from https://leetcode.com/u/Arun_Meena/
-  totalQuestions: 4000, // TODO: total questions available on LeetCode at time of update
+  // Shown only when the live LeetCode fetch fails. Leave the "total" fields at 0
+  // unless you fill in LeetCode's real question counts: with 0, each bar shows
+  // that difficulty's share of the problems you solved.
+  totalSolved: 535,
+  totalQuestions: 0,
   ranking: null,
-  easy: { solved: 213, total: 1000 },
-  medium: { solved: 289, total: 2000 },
-  hard: { solved: 33, total: 1000 },
+  easy: { solved: 213, total: 0 },
+  medium: { solved: 289, total: 0 },
+  hard: { solved: 33, total: 0 },
 };
 
-export const gfg_profile_url = "https://www.geeksforgeeks.org/profile/arunmee7ucl?tab=activity"; // TODO: your real GFG profile URL
+export const gfg_profile_url = "https://www.geeksforgeeks.org/profile/arunmee7ucl?tab=activity";
 
 export const gfg_manual_stats = {
-  totalSolved: 155, // TODO: fill in your real total
+  totalSolved: 155,
   codingScore: 504,
   // instituteRank: 488,
   // school: 0,
@@ -244,9 +246,4 @@ export const gfg_manual_stats = {
   easy: 45,
   medium: 74,
   hard: 19,
-};
-
-export const site_meta = {
-  analyticsPasswordHint:
-    "Default analytics password is '1' — change it from the analytics dashboard after first login.",
 };

@@ -1,11 +1,23 @@
 const db = require("../db");
 
 /**
- * Protects /api/analytics/* routes. Expects an "admin_token" cookie that was
- * issued by POST /api/analytics/login and hasn't expired yet.
+ * Reads the admin session token from the "Authorization: Bearer <token>"
+ * header (works cross-site in every browser) or, failing that, from the
+ * "admin_token" cookie.
+ */
+function getAdminToken(req) {
+  const header = req.headers.authorization || "";
+  const match = header.match(/^Bearer\s+(.+)$/i);
+  if (match) return match[1].trim();
+  return (req.cookies && req.cookies.admin_token) || null;
+}
+
+/**
+ * Protects /api/analytics/* routes. Expects a session token that was issued
+ * by POST /api/analytics/login and hasn't expired yet.
  */
 function requireAdmin(req, res, next) {
-  const token = req.cookies && req.cookies.admin_token;
+  const token = getAdminToken(req);
 
   if (!token) {
     return res.status(401).json({ error: "Not authenticated" });
@@ -25,4 +37,4 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-module.exports = { requireAdmin };
+module.exports = { requireAdmin, getAdminToken };

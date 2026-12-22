@@ -1,9 +1,42 @@
 const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
+// Analytics session token. Sent as a Bearer header because the frontend and
+// backend are on different domains in production, and many browsers block
+// cross-site cookies. The backend still sets a cookie as a secondary path.
+const ADMIN_TOKEN_KEY = "pf_admin_token";
+
+function getAdminToken() {
+  try {
+    const raw = localStorage.getItem(ADMIN_TOKEN_KEY);
+    if (!raw) return null;
+    const { token, expiresAt } = JSON.parse(raw);
+    if (!token || (expiresAt && new Date(expiresAt).getTime() < Date.now())) {
+      localStorage.removeItem(ADMIN_TOKEN_KEY);
+      return null;
+    }
+    return token;
+  } catch {
+    return null;
+  }
+}
+
+function setAdminToken(token, expiresAt) {
+  try {
+    if (token) localStorage.setItem(ADMIN_TOKEN_KEY, JSON.stringify({ token, expiresAt }));
+    else localStorage.removeItem(ADMIN_TOKEN_KEY);
+  } catch {
+    /* storage unavailable - cookie path still applies */
+  }
+}
+
 async function request(path, options = {}) {
+  const headers = { "Content-Type": "application/json" };
+  const token = getAdminToken();
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   const res = await fetch(`${API_BASE}${path}`, {
     credentials: "include",
-    headers: { "Content-Type": "application/json" },
+    headers,
     ...options,
   });
 
@@ -29,12 +62,25 @@ export const introduceVisitor = (visitorKey, payload) =>
 export const sendMessage = (visitorKey, payload) =>
   request("/message", { method: "POST", body: JSON.stringify({ visitorKey, ...payload }) });
 
-export const analyticsLogin = (password) =>
-  request("/analytics/login", { method: "POST", body: JSON.stringify({ password }) });
+export const analyticsLogin = async (password) => {
+  const data = await request("/analytics/login", { method: "POST", body: JSON.stringify({ password }) });
+  setAdminToken(data && data.token, data && data.expiresAt);
+  return data;
+};
 
-export const analyticsLogout = () => request("/analytics/logout", { method: "POST" });
+export const analyticsLogout = async () => {
+  try {
+    return await request("/analytics/logout", { method: "POST" });
+  } finally {
+    setAdminToken(null);
+  }
+};
 
-export const analyticsMe = () => request("/analytics/me");
+export const analyticsMe = () =>
+  request("/analytics/me").catch((err) => {
+    setAdminToken(null);
+    throw err;
+  });
 
 export const analyticsSummary = () => request("/analytics/summary");
 

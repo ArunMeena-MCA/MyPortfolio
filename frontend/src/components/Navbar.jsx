@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { FiMoon, FiSun } from "react-icons/fi";
 import { personal_details } from "../config/data.js";
+import { useTheme } from "../utils/theme.js";
 
 const LINKS = [
   { id: "coding", label: "Coding Profile" },
@@ -10,6 +12,31 @@ const LINKS = [
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
+
+function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  const light = theme === "light";
+  return (
+    <button
+      onClick={toggle}
+      aria-label={light ? "Switch to dark theme" : "Switch to light theme"}
+      title={light ? "Dark mode" : "Light mode"}
+      className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-border text-muted transition-colors hover:border-cyan-glow/60 hover:text-cyan-glow"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={theme}
+          initial={{ y: 14, rotate: -90, opacity: 0 }}
+          animate={{ y: 0, rotate: 0, opacity: 1 }}
+          exit={{ y: -14, rotate: 90, opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          {light ? <FiMoon size={16} /> : <FiSun size={16} />}
+        </motion.span>
+      </AnimatePresence>
+    </button>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -54,19 +81,23 @@ export default function Navbar() {
               {link.label}
             </button>
           ))}
+          <ThemeToggle />
         </div>
 
-        <button
-          className="grid h-9 w-9 place-items-center rounded-md border border-border text-ink md:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
-        >
-          <div className="space-y-1.5">
-            <span className="block h-0.5 w-5 bg-ink" />
-            <span className="block h-0.5 w-5 bg-ink" />
-            <span className="block h-0.5 w-5 bg-ink" />
-          </div>
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
+          <button
+            className="grid h-9 w-9 place-items-center rounded-md border border-border text-ink"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
+            <div className="space-y-1.5">
+              <span className="block h-0.5 w-5 bg-ink" />
+              <span className="block h-0.5 w-5 bg-ink" />
+              <span className="block h-0.5 w-5 bg-ink" />
+            </div>
+          </button>
+        </div>
       </div>
 
       {open && (

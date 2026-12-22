@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7c5cff" stroke-opacity="0.07"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#ffffff" fill-opacity="0.025"/>
+    </pattern>
+    <radialGradient id="ct" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#5a6272"/>
+      <stop offset="0.7" stop-color="#2b313d"/>
+      <stop offset="1" stop-color="#151922"/>
+    </radialGradient>
+    <radialGradient id="void" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#05070d"/>
+      <stop offset="1" stop-color="#05070d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bright" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="#05070d"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+
+  <!-- CT viewport -->
+  <rect x="40" y="40" width="680" height="595" rx="18" fill="#0a0c11" stroke="#1b2740" stroke-width="2"/>
+  <text x="64" y="76" font-family="Consolas, monospace" font-size="15" fill="#8a93a8">CT · cell_A17.mp4</text>
+  <text x="696" y="76" text-anchor="end" font-family="Consolas, monospace" font-size="15" fill="#00e5ff">frame 214 / 480</text>
+
+  <!-- cell cross-section -->
+  <g transform="translate(380 355)">
+    <circle r="250" fill="#1c212b" stroke="#a7b0c0" stroke-width="6"/>
+    <circle r="240" fill="url(#ct)"/>
+    <g fill="none" stroke="#c4cbd8" stroke-opacity="0.5" stroke-width="3">
+      <circle r="228"/><circle r="212"/><circle r="196"/><circle r="180"/><circle r="164"/>
+      <circle r="148"/><circle r="132"/><circle r="116"/><circle r="100"/><circle r="84"/>
+      <circle r="68"/><circle r="52"/>
+    </g>
+    <g fill="none" stroke="#7f8899" stroke-opacity="0.45" stroke-width="2">
+      <circle r="220"/><circle r="204"/><circle r="188"/><circle r="172"/><circle r="156"/>
+      <circle r="140"/><circle r="124"/><circle r="108"/><circle r="92"/><circle r="76"/><circle r="60"/>
+    </g>
+    <circle r="34" fill="#0a0c11" stroke="#a7b0c0" stroke-width="3"/>
+
+    <!-- inspection zone -->
+    <circle r="200" fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="10 8" stroke-opacity="0.8"/>
+    <circle r="90" fill="none" stroke="#00e5ff" stroke-width="2" stroke-dasharray="10 8" stroke-opacity="0.8"/>
+
+    <!-- defects -->
+    <ellipse cx="-104" cy="-118" rx="20" ry="13" fill="url(#void)" transform="rotate(-40 -104 -118)"/>
+    <path d="M118 52l14 10-6 12 16 10-4 14" fill="none" stroke="#05070d" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="-60" cy="150" r="9" fill="url(#bright)"/>
+  </g>
+
+  <!-- bounding boxes (absolute coords) -->
+  <g font-family="Consolas, monospace" font-size="14" font-weight="700">
+    <rect x="244" y="208" width="64" height="58" fill="none" stroke="#ff4d6d" stroke-width="3"/>
+    <rect x="244" y="186" width="98" height="22" fill="#ff4d6d"/>
+    <text x="250" y="202" fill="#05070d">void 0.91</text>
+
+    <rect x="488" y="396" width="52" height="70" fill="none" stroke="#ffb020" stroke-width="3"/>
+    <rect x="488" y="374" width="104" height="22" fill="#ffb020"/>
+    <text x="494" y="390" fill="#05070d">crack 0.87</text>
+
+    <rect x="302" y="486" width="40" height="40" fill="none" stroke="#7c5cff" stroke-width="3"/>
+    <rect x="302" y="526" width="140" height="22" fill="#7c5cff"/>
+    <text x="308" y="542" fill="#ffffff">inclusion 0.89</text>
+  </g>
+  <rect x="40" y="40" width="680" height="595" rx="18" fill="url(#scan)"/>
+
+  <!-- Right panel -->
+  <text x="760" y="82" font-family="Consolas, monospace" font-size="15" fill="#7c5cff" letter-spacing="3">YOLO DETECTIONS</text>
+  <text x="760" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#e7ecf5">Cell Defect Detection</text>
+
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="18">
+    <rect x="760" y="150" width="400" height="58" rx="12" fill="#0e1526" stroke="#1b2740" stroke-width="2"/>
+    <rect x="760" y="150" width="6" height="58" rx="3" fill="#ff4d6d"/>
+    <text x="784" y="185" fill="#e7ecf5">Void</text>
+    <text x="1140" y="185" text-anchor="end" font-family="Consolas, monospace" fill="#ff4d6d">0.91</text>
+
+    <rect x="760" y="220" width="400" height="58" rx="12" fill="#0e1526" stroke="#1b2740" stroke-width="2"/>
+    <rect x="760" y="220" width="6" height="58" rx="3" fill="#ffb020"/>
+    <text x="784" y="255" fill="#e7ecf5">Electrode crack</text>
+    <text x="1140" y="255" text-anchor="end" font-family="Consolas, monospace" fill="#ffb020">0.87</text>
+
+    <rect x="760" y="290" width="400" height="58" rx="12" fill="#0e1526" stroke="#1b2740" stroke-width="2"/>
+    <rect x="760" y="290" width="6" height="58" rx="3" fill="#7c5cff"/>
+    <text x="784" y="325" fill="#e7ecf5">Foreign inclusion</text>
+    <text x="1140" y="325" text-anchor="end" font-family="Consolas, monospace" fill="#a996ff">0.89</text>
+  </g>
+
+  <!-- metrics -->
+  <rect x="760" y="372" width="192" height="104" rx="14" fill="#0e1526" stroke="#1b2740" stroke-width="2"/>
+  <text x="856" y="420" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#00e5ff">87–92%</text>
+  <text x="856" y="452" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#8a93a8">mAP</text>
+  <rect x="968" y="372" width="192" height="104" rx="14" fill="#0e1526" stroke="#1b2740" stroke-width="2"/>
+  <text x="1064" y="420" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" fill="#22d3a5">2,000+</text>
+  <text x="1064" y="452" text-anchor="middle" font-family="Consolas, monospace" font-size="14" fill="#8a93a8">training images</text>
+
+  <!-- frame timeline -->
+  <text x="760" y="520" font-family="Consolas, monospace" font-size="14" fill="#8a93a8">frames · live stream (WebSocket)</text>
+  <rect x="760" y="536" width="400" height="44" rx="10" fill="#0e1526" stroke="#1b2740" stroke-width="2"/>
+  <g fill="#1b2740">
+    <rect x="772" y="546" width="10" height="24" rx="2"/><rect x="790" y="546" width="10" height="24" rx="2"/>
+    <rect x="808" y="546" width="10" height="24" rx="2"/><rect x="844" y="546" width="10" height="24" rx="2"/>
+    <rect x="862" y="546" width="10" height="24" rx="2"/><rect x="880" y="546" width="10" height="24" rx="2"/>
+    <rect x="916" y="546" width="10" height="24" rx="2"/><rect x="934" y="546" width="10" height="24" rx="2"/>
+    <rect x="970" y="546" width="10" height="24" rx="2"/><rect x="988" y="546" width="10" height="24" rx="2"/>
+    <rect x="1006" y="546" width="10" height="24" rx="2"/><rect x="1042" y="546" width="10" height="24" rx="2"/>
+    <rect x="1060" y="546" width="10" height="24" rx="2"/><rect x="1096" y="546" width="10" height="24" rx="2"/>
+    <rect x="1114" y="546" width="10" height="24" rx="2"/><rect x="1132" y="546" width="10" height="24" rx="2"/>
+  </g>
+  <rect x="826" y="546" width="10" height="24" rx="2" fill="#ffb020"/>
+  <rect x="898" y="546" width="10" height="24" rx="2" fill="#ff4d6d"/>
+  <rect x="952" y="546" width="10" height="24" rx="2" fill="#00e5ff"/>
+  <rect x="1024" y="546" width="10" height="24" rx="2" fill="#7c5cff"/>
+  <rect x="1078" y="546" width="10" height="24" rx="2" fill="#ff4d6d"/>
+  <text x="760" y="614" font-family="Consolas, monospace" font-size="14" fill="#8a93a8">
+    <tspan fill="#00e5ff">- - -</tspan> inspection zone
+  </text>
+</svg>

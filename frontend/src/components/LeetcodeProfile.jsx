@@ -63,20 +63,28 @@ export default function LeetcodeProfile() {
         {meta.label}
         </div>
         <div className="my-6">
-          {!!display.totalQuestions && (
+          {display.totalQuestions ? (
             <DifficultyBar label="Total" barColor="bg-red-400" solved={display.totalSolved} total={display.totalQuestions} />
+          ) : (
+            !!display.totalSolved && (
+              <p className="font-display text-3xl font-semibold text-ink">
+                {display.totalSolved}
+                <span className="ml-2 font-mono text-xs font-normal uppercase tracking-widest text-muted">problems solved</span>
+              </p>
+            )
           )}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <DifficultyBar label="Easy" barColor="bg-mint" solved={display.easy?.solved} total={display.easy?.total} />
+          <DifficultyBar label="Easy" barColor="bg-mint" solved={display.easy?.solved} total={display.easy?.total} of={display.totalSolved} />
           <DifficultyBar
             label="Medium"
             barColor="bg-yellow-400"
             solved={display.medium?.solved}
             total={display.medium?.total}
+            of={display.totalSolved}
           />
-          <DifficultyBar label="Hard" barColor="bg-red-400" solved={display.hard?.solved} total={display.hard?.total} />
+          <DifficultyBar label="Hard" barColor="bg-red-400" solved={display.hard?.solved} total={display.hard?.total} of={display.totalSolved} />
         </div>
 
         {display.ranking && (
@@ -89,8 +97,11 @@ export default function LeetcodeProfile() {
   );
 }
 
-function DifficultyBar({ label, barColor, solved = 0, total = 0 }) {
-  const pct = total ? Math.min(100, Math.round((solved / total) * 100)) : 0;
+// Without a known question total (manual data), the bar shows this difficulty's
+// share of all problems solved instead of progress against the total.
+function DifficultyBar({ label, barColor, solved = 0, total = 0, of = 0 }) {
+  const base = total || of;
+  const pct = base ? Math.min(100, Math.round((solved / base) * 100)) : 0;
   return (
     <div className="rounded-xl border border-border bg-surface/40 p-4">
       <div className="mb-2 flex items-center justify-between">

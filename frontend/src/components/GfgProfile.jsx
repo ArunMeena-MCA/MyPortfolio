@@ -42,7 +42,7 @@ export default function GfgProfile() {
     { label: "Easy", value: display.easy, color: "bg-mint" },
     { label: "Medium", value: display.medium, color: "bg-yellow-400" },
     { label: "Hard", value: display.hard, color: "bg-red-400" },
-  ];
+  ].filter((b) => b.value > 0); // skip empty categories (e.g. School: 0)
   const maxValue = Math.max(1, ...bars.map((b) => b.value || 0));
 
   return (

@@ -2,13 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme palette as RGB channels (see tailwind.config.js). Dark is the default;
+   the "light" class on <html> switches to the light palette. */
+:root {
+  color-scheme: dark;
+  --c-void: 5 7 13;
+  --c-surface: 11 17 32;
+  --c-panel: 14 21 38;
+  --c-border: 27 39 64;
+  --c-cyan: 0 229 255;
+  --c-violet: 124 92 255;
+  --c-mint: 34 211 165;
+  --c-muted: 138 147 168;
+  --c-ink: 231 236 245;
+  --grid-alpha: 0.06;
+  --glass-bg: 14 21 38;
+  --glass-alpha: 0.55;
+  --scroll-thumb-hover: 38 52 82;
+}
+
+html.light {
+  color-scheme: light;
+  --c-void: 244 246 251;
+  --c-surface: 255 255 255;
+  --c-panel: 236 240 247;
+  --c-border: 213 220 234;
+  --c-cyan: 0 131 163;
+  --c-violet: 93 63 224;
+  --c-mint: 10 138 103;
+  --c-muted: 84 94 115;
+  --c-ink: 15 23 42;
+  --grid-alpha: 0.08;
+  --glass-bg: 255 255 255;
+  --glass-alpha: 0.7;
+  --scroll-thumb-hover: 180 190 210;
+}
+
 * {
   scroll-behavior: smooth;
 }
 
 body {
   font-family: "Inter", sans-serif;
-  background-color: #05070d;
+  background-color: rgb(var(--c-void));
+  transition: background-color 0.3s ease, color 0.3s ease;
   overflow-x: hidden;
 }
 
@@ -16,25 +53,25 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #05070d;
+  background: rgb(var(--c-void));
 }
 ::-webkit-scrollbar-thumb {
-  background: #1b2740;
+  background: rgb(var(--c-border));
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #263452;
+  background: rgb(var(--scroll-thumb-hover));
 }
 
 .glass {
-  background: rgba(14, 21, 38, 0.55);
+  background: rgb(var(--glass-bg) / var(--glass-alpha));
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(124, 92, 255, 0.15);
+  border: 1px solid rgb(var(--c-violet) / 0.15);
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #00e5ff, #7c5cff);
+  background: linear-gradient(90deg, rgb(var(--c-cyan)), rgb(var(--c-violet)));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -42,7 +79,7 @@ body {
 
 .section-label::before {
   content: "// ";
-  color: #7c5cff;
+  color: rgb(var(--c-violet));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -52,4 +89,9 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Tailwind's yellow-400 status text is too faint on the light background. */
+html.light .text-yellow-400 {
+  color: rgb(180 120 0);
 }

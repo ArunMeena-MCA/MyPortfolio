@@ -13,6 +13,10 @@ const leetcodeRoute = require("./routes/leetcode");
 const gfgRoute = require("./routes/gfg");
 
 const app = express();
+// Hosts like Render/Railway terminate HTTPS at a proxy. Trusting it lets
+// req.secure reflect the real protocol (needed for Secure cross-site cookies)
+// and gives the rate limiter the real client IP.
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 5000;
 const allowedOrigins = [
   "http://localhost:5174",

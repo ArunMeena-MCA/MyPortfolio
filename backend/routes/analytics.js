@@ -1,11 +1,24 @@
 const express = require("express");
 const crypto = require("crypto");
 const db = require("../db");
-const { requireAdmin } = require("../middleware/auth");
+const { requireAdmin, getAdminToken } = require("../middleware/auth");
 
 const router = express.Router();
 
 const SESSION_TTL_MS = 1000 * 60 * 60 * 8; // 8 hours
+
+// In production the frontend (Vercel) and this API live on different sites, so
+// the browser only sends the cookie cross-site if it is SameSite=None + Secure.
+// Locally over plain http we keep SameSite=Lax (Secure cookies need https).
+function cookieOptions(req) {
+  const isHttps = req.secure;
+  return {
+    httpOnly: true,
+    secure: isHttps,
+    sameSite: isHttps ? "none" : "lax",
+    path: "/",
+  };
+}
 
 // POST /api/analytics/login  { password }
 router.post("/login", (req, res) => {
@@ -27,20 +40,19 @@ router.post("/login", (req, res) => {
     expires.toISOString()
   );
 
-  res.cookie("admin_token", token, {
-    httpOnly: true,
-    sameSite: "lax",
-    expires,
-  });
+  res.cookie("admin_token", token, { ...cookieOptions(req), expires });
 
-  res.json({ ok: true });
+  // Also return the token so the frontend can send it as a Bearer header.
+  // Browsers that block third-party cookies (Safari, some privacy settings)
+  // would otherwise never send the cookie to a backend on another domain.
+  res.json({ ok: true, token, expiresAt: expires.toISOString() });
 });
 
 // POST /api/analytics/logout
 router.post("/logout", (req, res) => {
-  const token = req.cookies && req.cookies.admin_token;
+  const token = getAdminToken(req);
   if (token) db.prepare("DELETE FROM admin_sessions WHERE token = ?").run(token);
-  res.clearCookie("admin_token");
+  res.clearCookie("admin_token", cookieOptions(req));
   res.json({ ok: true });
 });
 

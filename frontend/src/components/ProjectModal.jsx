@@ -27,12 +27,12 @@ export default function ProjectModal({ project, onClose }) {
         onClick={(e) => e.stopPropagation()}
         className="glass max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl"
       >
-        <div className="relative h-72 w-full bg-panel">
+        <div className="relative aspect-video max-h-[50vh] w-full bg-void">
           <img
             src={currentImage}
             alt={project.title}
             onError={(e) => (e.target.style.display = "none")}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
           />
 
           {images.length > 1 && (
@@ -59,7 +59,6 @@ export default function ProjectModal({ project, onClose }) {
             </>
           )}
 
-          <div className="absolute inset-0 bg-gradient-to-t from-void via-void/20 to-transparent" />
           <button
             onClick={onClose}
             aria-label="Close"
@@ -67,9 +66,6 @@ export default function ProjectModal({ project, onClose }) {
           >
             <FiX size={18} />
           </button>
-          <h3 className="absolute bottom-4 left-6 font-display text-2xl font-bold text-ink">
-            {project.title}
-          </h3>
         </div>
 
         {images.length > 1 && (
@@ -83,14 +79,16 @@ export default function ProjectModal({ project, onClose }) {
                   index === activeImageIndex ? "border-cyan-glow shadow-glow" : "border-border"
                 }`}
               >
-                <img src={image} alt={`${project.title} preview ${index + 1}`} className="h-full w-full object-cover" />
+                <img src={image} alt={`${project.title} preview ${index + 1}`} className="h-full w-full bg-void object-contain" />
               </button>
             ))}
           </div>
         )}
 
         <div className="p-6">
-          <div className="flex flex-wrap gap-4 font-mono text-xs text-muted">
+          <h3 className="font-display text-2xl font-bold text-ink">{project.title}</h3>
+
+          <div className="mt-2 flex flex-wrap gap-4 font-mono text-xs text-muted">
             {project.role && <span>👤 {project.role}</span>}
             {project.duration && <span>⏱ {project.duration}</span>}
           </div>
