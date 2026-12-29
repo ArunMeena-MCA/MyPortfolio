@@ -28,13 +28,7 @@ export default function LeetcodeProfile() {
 
   return (
     <StatsCard platform="LeetCode" href={leetcodeAccount.url} status={status}>
-      {display.totalQuestions ? (
-        <div className="mt-8">
-          <DifficultyBar label="Total" barColor="bg-gradient-to-r from-cyan-glow to-violet-glow" solved={display.totalSolved} total={display.totalQuestions} />
-        </div>
-      ) : (
-        !!display.totalSolved && <BigNumber value={display.totalSolved} label="problems solved" />
-      )}
+      {!!display.totalSolved && <BigNumber value={display.totalSolved} label="problems solved" />}
 
       <div className="mt-8 space-y-4">
         <DifficultyBar label="Easy" barColor="bg-mint" solved={display.easy?.solved} total={display.easy?.total} of={display.totalSolved} />
