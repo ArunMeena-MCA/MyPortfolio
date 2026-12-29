@@ -1,4 +1,5 @@
 const db = require("../db");
+const asyncHandler = require("../utils/asyncHandler");
 
 /**
  * Reads the admin session token from the "Authorization: Bearer <token>"
@@ -16,25 +17,25 @@ function getAdminToken(req) {
  * Protects /api/analytics/* routes. Expects a session token that was issued
  * by POST /api/analytics/login and hasn't expired yet.
  */
-function requireAdmin(req, res, next) {
+const requireAdmin = asyncHandler(async (req, res, next) => {
   const token = getAdminToken(req);
 
   if (!token) {
     return res.status(401).json({ error: "Not authenticated" });
   }
 
-  const session = db.prepare("SELECT * FROM admin_sessions WHERE token = ?").get(token);
+  const session = await db.get("SELECT * FROM admin_sessions WHERE token = ?", [token]);
 
   if (!session) {
     return res.status(401).json({ error: "Invalid session" });
   }
 
   if (new Date(session.expires_at).getTime() < Date.now()) {
-    db.prepare("DELETE FROM admin_sessions WHERE token = ?").run(token);
+    await db.all("DELETE FROM admin_sessions WHERE token = ?", [token]);
     return res.status(401).json({ error: "Session expired" });
   }
 
   next();
-}
+});
 
 module.exports = { requireAdmin, getAdminToken };

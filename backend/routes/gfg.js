@@ -19,22 +19,23 @@ const GFG_HEADERS = {
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
 };
 
-function getStoredCache() {
-  const row = db.prepare("SELECT value FROM admin_settings WHERE key = 'gfg_cache'").get();
-  if (!row) return null;
+async function getStoredCache() {
   try {
+    const row = await db.get("SELECT value FROM admin_settings WHERE key = 'gfg_cache'");
+    if (!row) return null;
     return JSON.parse(row.value);
   } catch {
     return null;
   }
 }
 
+// Not awaited by the route: a failed save must not hide fresh stats.
 function setStoredCache(payload) {
-  const value = JSON.stringify(payload);
-  db.prepare(
+  db.all(
     `INSERT INTO admin_settings (key, value) VALUES ('gfg_cache', ?)
-     ON CONFLICT(key) DO UPDATE SET value = excluded.value`
-  ).run(value);
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    [JSON.stringify(payload)]
+  ).catch((err) => console.error("[gfg] Could not save cache:", err.message));
 }
 
 async function fetchProfile(username) {
@@ -116,7 +117,7 @@ router.get("/", async (req, res) => {
   } catch (err) {
     console.error("[gfg] Live fetch failed:", err.message);
 
-    const stored = getStoredCache();
+    const stored = await getStoredCache();
     if (stored && stored.username === username) {
       return res.json({
         ...stored.data,

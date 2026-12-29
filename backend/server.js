@@ -4,6 +4,7 @@ const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const rateLimit = require("express-rate-limit");
 
+const db = require("./db");
 const trackRoute = require("./routes/track");
 const introduceRoute = require("./routes/introduce");
 const messageRoute = require("./routes/message");
@@ -88,8 +89,17 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "Internal server error" });
 });
 
-app.listen(PORT, () => {
-  console.log(`Portfolio backend running on http://localhost:${PORT}`);
-});
+// Exit if the database isn't usable, so a misconfigured deploy fails visibly and
+// the host keeps the previous version running.
+db.init()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Portfolio backend running on http://localhost:${PORT} (database: ${db.isRemote ? "Turso" : "local file"})`);
+    });
+  })
+  .catch((err) => {
+    console.error("[db] Could not start:", err.message);
+    process.exit(1);
+  });
 
 // module.exports = app;

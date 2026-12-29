@@ -1,5 +1,6 @@
 const express = require("express");
 const db = require("../db");
+const asyncHandler = require("../utils/asyncHandler");
 
 const router = express.Router();
 
@@ -13,7 +14,7 @@ function getIp(req) {
 // body: { visitorKey: string, page: string }
 // Called once per page-load from the frontend. Upserts the visitor row
 // (matched on the browser fingerprint) and logs an individual visit row.
-router.post("/", (req, res) => {
+router.post("/", asyncHandler(async (req, res) => {
   const { visitorKey, page } = req.body || {};
 
   if (!visitorKey || typeof visitorKey !== "string") {
@@ -24,40 +25,30 @@ router.post("/", (req, res) => {
   const userAgent = req.headers["user-agent"] || "unknown";
   const now = new Date().toISOString();
 
-  const existing = db.prepare("SELECT * FROM visitors WHERE visitor_key = ?").get(visitorKey);
+  const visitor = await db.get(
+    `INSERT INTO visitors (visitor_key, ip_address, user_agent, first_seen, last_seen, visit_count)
+     VALUES (?, ?, ?, ?, ?, 1)
+     ON CONFLICT(visitor_key) DO UPDATE SET
+       last_seen = excluded.last_seen,
+       visit_count = visit_count + 1,
+       ip_address = excluded.ip_address,
+       user_agent = excluded.user_agent
+     RETURNING id, visit_count, introduced`,
+    [visitorKey, ip, userAgent, now, now]
+  );
 
-  let visitorId;
-
-  if (existing) {
-    db.prepare(
-      `UPDATE visitors
-       SET last_seen = ?, visit_count = visit_count + 1, ip_address = ?, user_agent = ?
-       WHERE id = ?`
-    ).run(now, ip, userAgent, existing.id);
-    visitorId = existing.id;
-  } else {
-    const info = db
-      .prepare(
-        `INSERT INTO visitors (visitor_key, ip_address, user_agent, first_seen, last_seen, visit_count)
-         VALUES (?, ?, ?, ?, ?, 1)`
-      )
-      .run(visitorKey, ip, userAgent, now, now);
-    visitorId = info.lastInsertRowid;
-  }
-
-  db.prepare(
+  await db.all(
     `INSERT INTO visits (visitor_id, page, ip_address, user_agent, visited_at)
-     VALUES (?, ?, ?, ?, ?)`
-  ).run(visitorId, page || "/", ip, userAgent, now);
-
-  const visitor = db.prepare("SELECT * FROM visitors WHERE id = ?").get(visitorId);
+     VALUES (?, ?, ?, ?, ?)`,
+    [visitor.id, typeof page === "string" && page ? page : "/", ip, userAgent, now]
+  );
 
   res.json({
     ok: true,
-    visitorId,
+    visitorId: visitor.id,
     visitCount: visitor.visit_count,
     introduced: !!visitor.introduced,
   });
-});
+}));
 
 module.exports = router;
