@@ -1,30 +1,52 @@
 const nodemailer = require("nodemailer");
 
-// Uses Gmail SMTP. Requires a Gmail *app password* (not your normal login
-// password) - generate one at https://myaccount.google.com/apppasswords
-// after enabling 2-Step Verification on the sender account.
+// Sends through SMTP with nodemailer. Two setups, picked by what is configured:
 //
-// Configure in backend/.env:
-//   GMAIL_USER=gmail1@gmail.com        <- the account that SENDS the mail
-//   GMAIL_APP_PASSWORD=xxxx xxxx xxxx xxxx
-//   NOTIFY_EMAIL=gmail2@gmail.com      <- the account that RECEIVES the mail
+// 1. Any SMTP provider (used when SMTP_HOST is set). Render's free plan blocks
+//    ports 25, 465 and 587, so use a provider with another port there,
+//    e.g. Resend: SMTP_HOST=smtp.resend.com, SMTP_PORT=2587, SMTP_USER=resend,
+//    SMTP_PASS=<API key>, MAIL_FROM=onboarding@resend.dev
+//      SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS
+//      MAIL_FROM=you@gmail.com        <- sender address verified with the provider
+//
+// 2. Gmail. Works locally, or on hosts that allow 465/587 (Gmail has no other port).
+//    Needs an app password from https://myaccount.google.com/apppasswords
+//      GMAIL_USER, GMAIL_APP_PASSWORD
+//
+// Both need NOTIFY_EMAIL, the address that receives the mail.
+
+const SEND_TIMEOUT_MS = 15000;
+const EMAIL_RE = /^[^\s@<>,]+@[^\s@<>,]+\.[^\s@<>,]+$/;
 
 let transporter = null;
 
 function getTransporter() {
   if (transporter) return transporter;
 
-  if (!process.env.GMAIL_USER || !process.env.GMAIL_APP_PASSWORD) {
-    return null; // email not configured - caller should skip sending
-  }
+  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, GMAIL_USER, GMAIL_APP_PASSWORD } = process.env;
+  const timeouts = {
+    connectionTimeout: SEND_TIMEOUT_MS,
+    greetingTimeout: SEND_TIMEOUT_MS,
+    socketTimeout: SEND_TIMEOUT_MS,
+  };
 
-  transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_APP_PASSWORD,
-    },
-  });
+  if (SMTP_HOST && SMTP_USER && SMTP_PASS) {
+    const port = Number(SMTP_PORT) || 2587;
+    transporter = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port,
+      secure: port === 465,
+      requireTLS: port !== 465, // never send the login over an unencrypted connection
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+      ...timeouts,
+    });
+  } else if (GMAIL_USER && GMAIL_APP_PASSWORD) {
+    transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: GMAIL_USER, pass: GMAIL_APP_PASSWORD },
+      ...timeouts,
+    });
+  }
 
   return transporter;
 }
@@ -36,17 +58,22 @@ function getTransporter() {
 async function sendMessageNotification({ name, message, email }) {
   const t = getTransporter();
   const to = process.env.NOTIFY_EMAIL;
+  const from = process.env.MAIL_FROM || process.env.GMAIL_USER;
 
-  if (!t || !to) {
-    console.warn("[mailer] Skipping email notification - GMAIL_USER/GMAIL_APP_PASSWORD/NOTIFY_EMAIL not set in .env");
+  if (!t || !to || !from) {
+    console.warn(
+      "[mailer] Skipping email notification - set NOTIFY_EMAIL plus SMTP_HOST/SMTP_USER/SMTP_PASS/MAIL_FROM (or GMAIL_USER/GMAIL_APP_PASSWORD)"
+    );
     return;
   }
 
   try {
     await t.sendMail({
-      from: `"Portfolio Website" <${process.env.GMAIL_USER}>`,
+      from: { name: "Portfolio Website", address: from },
       to,
-      subject: `New message on Portfolio Website from ${name}`,
+      // Lets you reply straight to the visitor when they left a valid address.
+      replyTo: EMAIL_RE.test(email || "") ? email : undefined,
+      subject: `New message on Portfolio Website from ${name.replace(/\s+/g, " ")}`,
       text: `You received a new message on your portfolio site.\n\nFrom: ${name}${
         email ? ` (${email})` : ""
       }\n\nMessage:\n${message}`,
@@ -61,6 +88,7 @@ async function sendMessageNotification({ name, message, email }) {
         </div>
       `,
     });
+    console.log("[mailer] Notification sent");
   } catch (err) {
     console.error("[mailer] Failed to send notification email:", err.message);
   }
