@@ -1,29 +1,46 @@
 const express = require("express");
 const db = require("../db");
+const { sendIntroNotification } = require("../utils/mailer");
 
 const router = express.Router();
 
+const clean = (value) => (typeof value === "string" ? value.trim() : "");
+
 // POST /api/introduce
 // body: { visitorKey: string, name?: string, email?: string, note?: string }
-// Saves the optional identity a visitor volunteers via the corner popup.
+// Saves whatever a visitor volunteers via the corner popup and emails it to the
+// site owner. All three fields may be empty: that is someone just saying hi.
 router.post("/", (req, res) => {
-  const { visitorKey, name, email, note } = req.body || {};
+  const { visitorKey } = req.body || {};
+  const name = clean(req.body?.name);
+  const email = clean(req.body?.email);
+  const note = clean(req.body?.note);
 
-  if (!visitorKey) {
+  if (!visitorKey || typeof visitorKey !== "string") {
     return res.status(400).json({ error: "visitorKey is required" });
   }
-  if (!name && !email && !note) {
-    return res.status(400).json({ error: "Provide at least a name, email, or note" });
-  }
 
-  const visitor = db.prepare("SELECT * FROM visitors WHERE visitor_key = ?").get(visitorKey);
-  if (!visitor) {
-    return res.status(404).json({ error: "Unknown visitor - call /api/track first" });
-  }
-
+  // The visitor row can be missing if the host reset the database after the page
+  // loaded, so create it rather than losing the introduction.
+  const now = new Date().toISOString();
   db.prepare(
-    `UPDATE visitors SET name = ?, email = ?, note = ?, introduced = 1 WHERE id = ?`
-  ).run(name || visitor.name, email || visitor.email, note || visitor.note, visitor.id);
+    `INSERT INTO visitors (visitor_key, ip_address, user_agent, first_seen, last_seen, visit_count)
+     VALUES (?, ?, ?, ?, ?, 1)
+     ON CONFLICT(visitor_key) DO NOTHING`
+  ).run(visitorKey, req.ip, req.headers["user-agent"] || "unknown", now, now);
+
+  // Empty fields keep whatever the visitor gave earlier.
+  db.prepare(
+    `UPDATE visitors
+     SET name = COALESCE(NULLIF(?, ''), name),
+         email = COALESCE(NULLIF(?, ''), email),
+         note = COALESCE(NULLIF(?, ''), note),
+         introduced = 1
+     WHERE visitor_key = ?`
+  ).run(name, email, note, visitorKey);
+
+  // Fire-and-forget: never blocks the response.
+  sendIntroNotification({ name, email, note });
 
   res.json({ ok: true });
 });

@@ -63,9 +63,12 @@ app.use(cookieParser());
 // Basic rate limiting so the contact form / analytics login can't be hammered.
 const generalLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 300 });
 const loginLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 });
+// Each introduction sends an email, so keep one visitor from using up the quota.
+const introLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 10 });
 
 app.use("/api/", generalLimiter);
 app.use("/api/analytics/login", loginLimiter);
+app.use("/api/introduce", introLimiter);
 
 app.get("/api/health", (req, res) => res.json({ ok: true, service: "portfolio-backend" }));
 

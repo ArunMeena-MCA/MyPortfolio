@@ -28,7 +28,6 @@ export default function VisitorIntroPopup() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim() && !form.email.trim() && !form.note.trim()) return;
     setStatus("sending");
     try {
       await introduceVisitor(getVisitorKey(), form);
@@ -60,7 +59,7 @@ export default function VisitorIntroPopup() {
 
           {status === "sent" ? (
             <div className="flex items-center gap-2 py-2 text-sm text-mint">
-              <FiUser /> Thanks for introducing yourself!
+              <FiUser /> {form.name.trim() || form.email.trim() || form.note.trim() ? "Thanks for introducing yourself!" : "Hi! Thanks for stopping by 👋"}
             </div>
           ) : (
             <>
@@ -73,7 +72,7 @@ export default function VisitorIntroPopup() {
                 <input
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  placeholder="Your name"
+                  placeholder="Your name (optional)"
                   className="field rounded-lg px-3 py-2 text-xs"
                 />
                 <input

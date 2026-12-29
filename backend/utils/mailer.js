@@ -52,10 +52,10 @@ function getTransporter() {
 }
 
 /**
- * Sends a "new message" notification email. Never throws - logs and
- * resolves so a mail failure never breaks the visitor-facing request.
+ * Emails the site owner. Never throws - logs and resolves so a mail failure
+ * never breaks the visitor-facing request.
  */
-async function sendMessageNotification({ name, message, email }) {
+async function notifyOwner({ subject, heading, name, email, message }) {
   const t = getTransporter();
   const to = process.env.NOTIFY_EMAIL;
   const from = process.env.MAIL_FROM || process.env.GMAIL_USER;
@@ -67,20 +67,20 @@ async function sendMessageNotification({ name, message, email }) {
     return;
   }
 
+  const sender = `${name}${email ? ` (${email})` : ""}`;
+
   try {
     await t.sendMail({
       from: { name: "Portfolio Website", address: from },
       to,
       // Lets you reply straight to the visitor when they left a valid address.
       replyTo: EMAIL_RE.test(email || "") ? email : undefined,
-      subject: `New message on Portfolio Website from ${name.replace(/\s+/g, " ")}`,
-      text: `You received a new message on your portfolio site.\n\nFrom: ${name}${
-        email ? ` (${email})` : ""
-      }\n\nMessage:\n${message}`,
+      subject: subject.replace(/\s+/g, " "),
+      text: `${heading}\n\nFrom: ${sender}\n\nMessage:\n${message}`,
       html: `
         <div style="font-family:sans-serif;line-height:1.6">
-          <h2>New message on your portfolio</h2>
-          <p><strong>From:</strong> ${escapeHtml(name)}${email ? ` (${escapeHtml(email)})` : ""}</p>
+          <h2>${escapeHtml(heading)}</h2>
+          <p><strong>From:</strong> ${escapeHtml(sender)}</p>
           <p><strong>Message:</strong></p>
           <p style="white-space:pre-wrap;border-left:3px solid #7c5cff;padding-left:12px">${escapeHtml(
             message
@@ -94,6 +94,28 @@ async function sendMessageNotification({ name, message, email }) {
   }
 }
 
+// Contact form
+const sendMessageNotification = ({ name, email, message }) =>
+  notifyOwner({
+    subject: `New message on Portfolio Website from ${name}`,
+    heading: "New message on your portfolio",
+    name,
+    email,
+    message,
+  });
+
+// "Introduce yourself" popup - every field is optional
+const sendIntroNotification = ({ name, email, note }) => {
+  const who = name || email || "Anonymous visitor";
+  return notifyOwner({
+    subject: `${who} ${note ? "introduced themselves" : "said hi"} on Portfolio Website`,
+    heading: "Someone said hi on your portfolio",
+    name: name || "Anonymous visitor",
+    email,
+    message: note || "Just said hi 👋 (no message left)",
+  });
+};
+
 function escapeHtml(str = "") {
   return str
     .replace(/&/g, "&amp;")
@@ -102,4 +124,4 @@ function escapeHtml(str = "") {
     .replace(/"/g, "&quot;");
 }
 
-module.exports = { sendMessageNotification };
+module.exports = { sendMessageNotification, sendIntroNotification };
